@@ -229,6 +229,11 @@ function handleEvent(event, list) {
       step(list, event.intent === 'research'
         ? 'Going looking for recipes'
         : 'Answering from what I know');
+      // Say what it thinks you asked for. A constraint silently dropped is
+      // how you end up with a deep-fried answer to a request for baked.
+      if ((event.constraints || []).length) {
+        step(list, `Working to: ${event.constraints.join(' · ')}`);
+      }
       break;
     case 'library':
       step(list, `Checked your library — ${event.count} saved recipe(s)`);

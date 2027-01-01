@@ -50,13 +50,17 @@ When research, write 3 to 5 web search queries along three axes: the literal
 dish, the technique or constraint, and the equipment. Queries are what a cook
 would type into a search engine, with no quotes or operators.
 
-Also return any durable facts about the cook's kitchen implied by the message.
-Only things they actually said; never guess, and most messages carry none:
-  appliance - a machine they say they are using or own.
+Also return durable facts about the cook's kitchen, but only ones that will
+still be true next month. Most messages carry none.
+  appliance - a machine they say they own or are cooking with.
   diet      - a rule they eat by.
-  dislike   - a food they avoid, OR a thing they say they do not have. "I do
-              not have an air fryer" is a dislike ("no air fryer"), never an
-              appliance - the appliance list is what they can cook with.
+  dislike   - a food or a cooking method they avoid.
+
+A request about THIS dish is not a memory. "Bake it, don't deep-fry it",
+"without a fryer" and "no mushrooms in this one" are constraints, never
+appliances or dislikes. The test: would it still be true next month, about a
+different dish? "I have an air fryer" passes. "I don't want all that oil
+tonight" does not.
 
 Answer with strict JSON only:
 {"intent": "chat"|"research",

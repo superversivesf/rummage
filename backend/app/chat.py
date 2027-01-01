@@ -47,10 +47,14 @@ for them, say so in your reply ("say the word and I'll go looking") rather than
 inventing a recipe.
 
 If the message reveals a durable fact about their kitchen, add it to
-"remember" as {"kind": "appliance"|"diet"|"dislike", "text": str}. Only facts
-they actually stated, and most turns have none. An appliance is a machine they
-own or are using; something they say they do NOT have belongs in "dislike"
-("no air fryer"), because the appliance list is what they can cook with.
+"remember" as {"kind": "appliance"|"diet"|"dislike", "text": str}: a machine
+they own, a rule they eat by, a food or method they avoid. Only facts they
+actually stated, and most turns carry none.
+
+A preference about the dish in front of you is not a durable fact. "Bake it
+instead of frying" and "I don't want all that oil" are things about this
+dinner, not about their kitchen. Ask whether it would still be true next
+month about a different dish before recording it.
 
 Answer with strict JSON only: {"reply": str, "remember": [{"kind": str, "text": str}]}"""
 
