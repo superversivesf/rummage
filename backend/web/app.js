@@ -45,6 +45,7 @@ function showAuth(message) {
   $('#library').hidden = true;
   $('#kitchen').hidden = true;
   $('#logout').hidden = true;
+  $('#nav').hidden = true;
   const error = $('#auth-error');
   error.hidden = !message;
   error.textContent = message || '';
@@ -69,9 +70,17 @@ async function submitAuth(event) {
   if (state.authMode === 'join') body.invite_code = form.get('invite_code');
   const path = { login: '/auth/login', first: '/auth/first-user', join: '/auth/join' }[state.authMode];
   try {
-    const { token } = await api(path, { method: 'POST', body: JSON.stringify(body) });
-    state.token = token;
-    localStorage.setItem('rummage_token', token);
+    // Raw fetch, not api(): a rejected password is a 401, and api() would
+    // treat that as "your session expired" and wipe the form.
+    const response = await fetch(path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(payload.detail || `sign in failed (${response.status})`);
+    state.token = payload.token;
+    localStorage.setItem('rummage_token', payload.token);
     await boot();
   } catch (error) {
     $('#auth-error').hidden = false;
@@ -426,6 +435,7 @@ async function boot() {
     return; // api() already showed the auth panel
   }
   $('#logout').hidden = false;
+  $('#nav').hidden = false;
   showView('chat');
   $('#message').focus();
 }
