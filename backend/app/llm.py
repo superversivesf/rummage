@@ -22,6 +22,41 @@ class LLMError(RuntimeError):
     """The endpoint failed, or answered with something unusable."""
 
 
+# Process-wide token accounting. The app itself never reads this; the model
+# bake-off does, because pricing a run honestly needs the tokens it actually
+# spent rather than a guess from character counts.
+USAGE: dict[str, int] = {
+    "prompt_tokens": 0,
+    "cached_tokens": 0,
+    "completion_tokens": 0,
+    "calls": 0,
+}
+
+
+def reset_usage() -> None:
+    for key in USAGE:
+        USAGE[key] = 0
+
+
+def usage() -> dict[str, int]:
+    return dict(USAGE)
+
+
+def _record_usage(payload: dict, prompt: str, completion: str) -> None:
+    reported = payload.get("usage") or {}
+    prompt_tokens = reported.get("prompt_tokens")
+    completion_tokens = reported.get("completion_tokens")
+    cached = (reported.get("prompt_tokens_details") or {}).get("cached_tokens", 0)
+    USAGE["prompt_tokens"] += (
+        int(prompt_tokens) if isinstance(prompt_tokens, int) else len(prompt) // 4
+    )
+    USAGE["completion_tokens"] += (
+        int(completion_tokens) if isinstance(completion_tokens, int) else len(completion) // 4
+    )
+    USAGE["cached_tokens"] += int(cached) if isinstance(cached, int) else 0
+    USAGE["calls"] += 1
+
+
 def _strip_fences(content: str) -> str:
     stripped = content.strip()
     if stripped.startswith("```"):
@@ -135,9 +170,11 @@ class LLM:
             raise LLMError(f"llm returned HTTP {response.status_code}: {response.text[:300]}")
         try:
             data = response.json()
-            return data["choices"][0]["message"]["content"] or ""
+            content = data["choices"][0]["message"]["content"] or ""
         except (KeyError, IndexError, TypeError, ValueError) as exc:
             raise LLMError(f"llm returned an unexpected body: {exc!r}") from exc
+        _record_usage(data, user, content)
+        return content
 
     def chat_loose(
         self, system: str, user: str, temperature: float = 0.1, timeout: float | None = None
