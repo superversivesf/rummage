@@ -57,6 +57,9 @@ class FakeLLM:
     def __init__(self, intent="research"):
         self.intent = intent
 
+    def chat_loose(self, system, user, temperature=0.1, timeout=None):
+        return self.chat_json(system, user, temperature, timeout), ""
+
     def chat_json(self, system, user, temperature=0.1, timeout=None):
         if "route messages" in system:
             if self.intent == "research":
@@ -102,7 +105,7 @@ def make_client(tmp_path, monkeypatch, intent="research"):
     monkeypatch.setattr(
         loop_mod,
         "extract_recipe",
-        lambda page, llm: loop_mod.Recipe.model_validate(FOUND_RECIPE),
+        lambda page, llm, **kwargs: loop_mod.Recipe.model_validate(FOUND_RECIPE),
     )
     return TestClient(app)
 
@@ -291,3 +294,36 @@ def test_the_card_is_stored_with_the_turn(tmp_path, monkeypatch):
     # A resumed thread must be able to redraw the recipe, not just the prose.
     assert assistant["meta"]["card"]["title"] == "Slow Cooker Ginger Chicken"
     assert assistant["meta"]["sources"][0]["url"] == "https://example.com/ginger-chicken"
+
+
+def test_a_prose_reply_is_the_answer_not_an_error():
+    """The model ignoring the JSON wrapper must not cost the cook the reply."""
+
+    class Prose:
+        def chat_loose(self, *args, **kwargs):
+            return None, "Yes, thin it with yoghurt and stir it in off the heat."
+
+    from app.chat import _chat_reply
+
+    reply, remember = _chat_reply(Prose(), {"appliances": ""}, "", [], "can I use yoghurt?")
+    assert reply.startswith("Yes, thin it")
+    assert remember == []
+
+
+def test_a_model_failure_does_not_throw_away_a_recipe_we_already_read(
+    tmp_path, monkeypatch
+):
+    """Adaptation failing is not the same as having nothing to give."""
+    client = make_client(tmp_path, monkeypatch)
+    headers = login(client)
+
+    def boom(**kwargs):
+        raise loop_mod.LLMError("llm returned HTTP 502")
+
+    monkeypatch.setattr(loop_mod, "synthesize", boom)
+    events = events_of(client.post("/chat", json={"message": "asian chicken"}, headers=headers))
+
+    card = next(event for event in events if event["type"] == "card")
+    assert card["recipe"]["title"] == "Slow Cooker Ginger Chicken"
+    text = next(event for event in events if event["type"] == "text")["text"]
+    assert "could not get the model to adapt" in text

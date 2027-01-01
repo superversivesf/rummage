@@ -20,3 +20,18 @@ search:
   formats:
     - html
     - json
+
+# The default engine set leans on upstreams that suspend a busy household
+# quickly ("duckduckgo: access denied"). More independent engines keep search
+# working when one of them takes a break.
+engines:
+  - name: bing
+    disabled: false
+  - name: brave
+    disabled: false
+  - name: mojeek
+    disabled: false
+  - name: startpage
+    disabled: false
+  - name: qwant
+    disabled: false

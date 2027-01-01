@@ -13,7 +13,7 @@ def test_parses_amount_unit_and_name():
 
 def test_parses_unicode_fraction_and_prep():
     item = parse_ingredient_line("½ tsp fine salt, divided")
-    assert item.quantity == "0.5"
+    assert item.quantity == "1/2"
     assert item.unit == "tsp"
     assert item.name == "fine salt"
     assert item.prep == "divided"
@@ -21,7 +21,7 @@ def test_parses_unicode_fraction_and_prep():
 
 def test_parses_mixed_fraction():
     item = parse_ingredient_line("1 1/2 lb chicken thighs")
-    assert item.quantity == "1.5"
+    assert item.quantity == "1 1/2"
     assert item.unit == "lb"
     assert item.name == "chicken thighs"
 
@@ -74,7 +74,7 @@ def test_json_ld_becomes_a_recipe():
     assert recipe.servings == 4
     assert recipe.time_note == "6 hr 15 min"
     assert len(recipe.ingredients) == 4
-    assert recipe.ingredients[1].quantity == "0.33" or recipe.ingredients[1].quantity == "0.3333333333333333"
+    assert recipe.ingredients[1].quantity == "1/3"
     assert [s.text for s in recipe.steps][0] == "Mix the sauce."
 
 
@@ -124,3 +124,27 @@ def test_comma_inside_parentheses_does_not_split_the_name():
     item = parse_ingredient_line("1 can tomatoes (whole, peeled)")
     assert item.name == "tomatoes"
     assert item.prep == "whole, peeled"
+
+
+def test_unicode_fraction_stays_a_fraction():
+    item = parse_ingredient_line("⅛ tsp fine salt")
+    assert item.quantity == "1/8"
+
+
+def test_mixed_fraction_stays_readable():
+    item = parse_ingredient_line("1 1/2 lb chicken thighs")
+    assert item.quantity == "1 1/2"
+
+
+def test_near_duplicate_queries_are_dropped():
+    from app.loop import dedupe_queries
+
+    queries = [
+        "asian slow cooker chicken thighs",
+        "slow cooker asian chicken thigh recipes",
+        "sticky asian chicken thighs slow cooker",
+        "chocolate protein ice cream ninja creami",
+    ]
+    kept = dedupe_queries(queries)
+    assert len(kept) < len(queries)
+    assert kept[-1] == "chocolate protein ice cream ninja creami"

@@ -44,10 +44,12 @@ _UNITS = {
     "head", "heads", "piece", "pieces", "sheet", "sheets",
 }
 
+# Unicode fractions become the ASCII fraction a cook reads, not a decimal:
+# "1/8 tsp" is a measurement, "0.12 tsp" is a rounding artefact.
 _FRACTIONS = {
-    "½": 0.5, "⅓": 1 / 3, "⅔": 2 / 3, "¼": 0.25, "¾": 0.75,
-    "⅕": 0.2, "⅖": 0.4, "⅗": 0.6, "⅘": 0.8, "⅙": 1 / 6, "⅚": 5 / 6,
-    "⅛": 0.125, "⅜": 0.375, "⅝": 0.625, "⅞": 0.875,
+    "½": "1/2", "⅓": "1/3", "⅔": "2/3", "¼": "1/4", "¾": "3/4",
+    "⅕": "1/5", "⅖": "2/5", "⅗": "3/5", "⅘": "4/5", "⅙": "1/6", "⅚": "5/6",
+    "⅛": "1/8", "⅜": "3/8", "⅝": "5/8", "⅞": "7/8",
 }
 
 _QUANTITY_RE = re.compile(
@@ -59,20 +61,13 @@ _QUANTITY_RE = re.compile(
 
 
 def _number(token: str) -> str:
-    """Keep the source's wording, except for unicode fractions."""
+    """Keep the source's own wording: fractions stay fractions."""
     token = token.strip()
     if token in _FRACTIONS:
-        value = _FRACTIONS[token]
-        return f"{value:.2f}".rstrip("0").rstrip(".")
-    if " " in token and "/" in token:
-        whole, frac = token.split(None, 1)
-        num, den = frac.split("/")
-        return f"{int(whole) + int(num) / int(den):.2f}".rstrip("0").rstrip(".")
+        return _FRACTIONS[token]
     if "/" in token:
-        num, den = token.split("/")
-        if den.strip() == "0":
-            return token
-        return f"{int(num) / int(den):.2f}".rstrip("0").rstrip(".")
+        # "1 1/2" and "1/2" are already what a recipe card should say.
+        return " ".join(token.split())
     return token
 
 
@@ -382,11 +377,29 @@ Answer with strict JSON:
  "steps": [{"text": str}]} | null}"""
 
 
-def recipe_from_text(page: Page, llm: LLM) -> Recipe | None:
+_STEP_MARKERS = (
+    "preheat", "stir", "whisk", "mix", "bake", "cook", "simmer", "serve",
+    "heat", "fold", "season",
+)
+
+
+def looks_like_recipe(text: str) -> bool:
+    """Cheap pre-filter for the model fallback.
+
+    A listicle of twenty recipes, a shopping page and a 404 page all fetch
+    fine and all cost a model call to discover there is nothing there. The
+    word "ingredient" plus one method verb is enough to separate the pages
+    worth reading from the ones worth skipping.
+    """
+    lowered = text.lower()
+    return "ingredient" in lowered and any(marker in lowered for marker in _STEP_MARKERS)
+
+
+def recipe_from_text(page: Page, llm: LLM, timeout: float = 25.0) -> Recipe | None:
     """The fallback path, for pages with no structured data."""
     user = f"PAGE TITLE:\n{page.title}\n\nPAGE TEXT:\n{page.text}"
     try:
-        payload = llm.chat_json(_EXTRACT_SYSTEM, user)
+        payload = llm.chat_json(_EXTRACT_SYSTEM, user, timeout=timeout)
     except LLMError:
         return None
     node = payload.get("recipe")
@@ -409,10 +422,18 @@ def recipe_from_text(page: Page, llm: LLM) -> Recipe | None:
         return None
 
 
-def extract_recipe(page: Page, llm: LLM) -> Recipe | None:
+def extract_recipe(
+    page: Page,
+    llm: LLM,
+    *,
+    allow_model: bool = True,
+    model_timeout: float = 25.0,
+) -> Recipe | None:
     """Structured data first, model second, nothing invented."""
     if page.ld is not None:
         recipe = recipe_from_ld(page.ld, page.url, page.title)
         if recipe is not None:
             return recipe
-    return recipe_from_text(page, llm)
+    if not allow_model or not looks_like_recipe(page.text):
+        return None
+    return recipe_from_text(page, llm, timeout=model_timeout)

@@ -8,6 +8,7 @@ exception that kills a turn.
 from __future__ import annotations
 
 import json
+import re
 import uuid
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
@@ -30,19 +31,60 @@ class SearchOutcome:
     hits: list[Hit] = field(default_factory=list)
     # Which engine actually answered: "searxng", "morphic" or "" (nothing).
     engine: str = ""
+    # Why an engine produced nothing, when it says (a suspended upstream is
+    # the common one on a household instance).
+    notes: list[str] = field(default_factory=list)
+
+
+# Words that appear in almost every recipe query and therefore prove nothing
+# about relevance.
+_FILLER = {
+    "recipe", "recipes", "easy", "quick", "simple", "best", "good", "great",
+    "the", "and", "for", "with", "how", "what", "that", "this", "from",
+}
+
+
+def _significant(text: str) -> set[str]:
+    return {
+        token
+        for token in re.split(r"[^\w]+", text.lower())
+        if len(token) > 3 and token not in _FILLER
+    }
+
+
+def relevant(hit: Hit, query: str) -> bool:
+    """Does this result have anything to do with the question?
+
+    A half-suspended SearXNG will happily hand back a QuickBooks login page
+    for "dairy free dinner for four" - one broken upstream's error page parsed
+    as links. Fetching those wastes the whole page budget, so results that
+    share no word with the query are dropped before they cost a fetch.
+    """
+    tokens = _significant(query)
+    if not tokens:
+        return True
+    haystack = f"{hit.title} {hit.snippet} {hit.url}".lower()
+    return any(token in haystack for token in tokens)
 
 
 def _clean(value: object) -> str | None:
     return value if isinstance(value, str) else None
 
 
-def searxng_search(query: str, base_url: str, limit: int = 6, timeout: float = 20.0) -> list[Hit]:
+def searxng_search(
+    query: str, base_url: str, limit: int = 6, timeout: float = 20.0
+) -> tuple[list[Hit], list[str]]:
     url = base_url.rstrip("/") + "/search"
     response = httpx.get(
         url, params={"q": query, "format": "json"}, timeout=timeout
     )
     response.raise_for_status()
     data = response.json()
+    notes = [
+        f"{name}: {reason}"
+        for name, reason in (data.get("unresponsive_engines") or [])
+        if isinstance(name, str) and isinstance(reason, str)
+    ]
     hits: list[Hit] = []
     for result in data.get("results", []):
         title = _clean(result.get("title"))
@@ -52,7 +94,7 @@ def searxng_search(query: str, base_url: str, limit: int = 6, timeout: float = 2
         hits.append(Hit(title=title, url=target, snippet=_clean(result.get("content")) or ""))
         if len(hits) >= limit:
             break
-    return hits
+    return hits, notes
 
 
 def morphic_search(query: str, base_url: str, timeout: float = 120.0) -> list[Hit]:
@@ -115,9 +157,15 @@ def _iter_results(node: Any):
 def _search_one(query: str, settings: Settings, per_query: int) -> SearchOutcome:
     if settings.searxng_url:
         try:
-            hits = searxng_search(query, settings.searxng_url, limit=per_query)
+            hits, notes = searxng_search(query, settings.searxng_url, limit=per_query)
             if hits:
-                return SearchOutcome(hits=hits, engine="searxng")
+                kept = [hit for hit in hits if relevant(hit, query)]
+                # If the filter would leave us with nothing, trust the engine:
+                # a bad filter that hides good results is worse than junk.
+                chosen = kept if len(kept) >= 2 else hits
+                return SearchOutcome(hits=chosen, engine="searxng", notes=notes)
+            if notes:
+                return SearchOutcome(hits=[], engine="searxng", notes=notes)
         except Exception:
             pass
     if settings.morphic_url:
@@ -141,12 +189,16 @@ def search_many(queries: list[str], settings: Settings, per_query: int = 6) -> S
 
     seen: set[str] = set()
     merged: list[Hit] = []
+    notes: list[str] = []
     engine = ""
     for outcome in results:
         engine = engine or outcome.engine
+        for note in outcome.notes:
+            if note not in notes:
+                notes.append(note)
         for hit in outcome.hits:
             if hit.url in seen:
                 continue
             seen.add(hit.url)
             merged.append(hit)
-    return SearchOutcome(hits=merged, engine=engine)
+    return SearchOutcome(hits=merged, engine=engine, notes=notes)

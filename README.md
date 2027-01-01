@@ -96,6 +96,11 @@ Already running SearXNG, or running without Docker? Point at it directly:
 RUMMAGE_SEARXNG_URL=http://127.0.0.1:8888
 ```
 
+Upstream engines do suspend a busy instance ("duckduckgo: access denied",
+"brave: too many requests"). Rummage reports which engine answered and why one
+produced nothing, so a suspended engine looks like a suspended engine rather
+than a silent fallback to invention.
+
 Without a search engine the app still chats and still searches your saved
 library, but it cannot look anything up. It says so: a banner at the top of
 the chat, a warning in the turn itself, and invented recipes are badged. If
@@ -134,11 +139,44 @@ SEARXNG_SETTINGS_PATH=~/.local/share/searxng/settings.yml \
    ingredients, two steps, a source. Pages that fail do not count toward the
    target.
 5. Stop at three complete recipes, or at ninety seconds. One reflection round
-   re-searches if fewer than two turned up. Never a third.
+   re-searches if fewer than two turned up. Never a third. The budget binds on
+   the expensive paths too: pages get a model extraction only if they look like
+   recipes, and only a few per turn, so a nonsense query cannot burn four
+   minutes on listicles.
 6. Synthesis sees the parsed recipes, your constraints, your profile and your
    library — **never page prose**. That is what keeps amounts honest.
 7. Every phase streams to the browser, so a slow turn looks like work happening
    instead of a spinner.
+
+## The gold set
+
+Ten prompts covering the cases that matter: the Creami's physics, the slow
+cooker, baking ratios, a substitution, three constraints at once, a nonsense
+dish, and the fridge-emptying leftovers case. Each one asserts **properties,
+never text** — a different recipe for the same request is fine, a dropped
+source, an unmarked missing amount or an invented machine constraint is not.
+
+```sh
+cd backend
+RUMMAGE_LLM_BASE_URL=http://localhost:11434/v1 \
+RUMMAGE_LLM_MODEL=deepseek-v4.1-flash:cloud \
+RUMMAGE_SEARXNG_URL=http://127.0.0.1:8888 \
+  .venv/bin/python -m tools.gold
+
+# one case, or machine-readable
+.venv/bin/python -m tools.gold --only creami
+.venv/bin/python -m tools.gold --json
+```
+
+It runs against a throwaway database, so it never touches your chats or
+library. Run it after any change to a prompt or to the loop.
+
+The properties themselves are covered by the normal test suite (fabricated
+events, no model needed). The live run is opt-in:
+
+```sh
+RUMMAGE_GOLD=1 .venv/bin/python -m pytest tests/test_gold.py
+```
 
 ## Development
 
@@ -160,9 +198,9 @@ Built and tested: chat, the research loop, streaming progress, recipe cards,
 saving, FTS5 library search, the kitchen profile with undoable memory chips,
 conversation history.
 
-Not built yet: the gold prompt set that guards the loop against regressions,
-recipe import of any kind (that is [cook-clone](https://github.com/superversivesf/cook-clone)'s
-job), pantry tracking, meal planning.
+Not built yet: recipe import of any kind (that is
+[cook-clone](https://github.com/superversivesf/cook-clone)'s job), pantry
+tracking, meal planning.
 
 ## License
 

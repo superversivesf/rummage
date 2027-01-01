@@ -27,6 +27,7 @@ from pydantic import BaseModel
 from app.auth import get_current_user
 from app.config import Settings
 from app.db import get_conn
+from app.equipment import notes_for
 from app.llm import LLM, LLMError
 from app.loop import plan_turn, research
 from app.recipes import library_as_recipes, search_library
@@ -160,18 +161,24 @@ def _chat_reply(
         )
     context.append(f"COOK SAYS:\n{message}")
     try:
-        payload = llm.chat_json(_CHAT_SYSTEM, "\n\n".join(context), temperature=0.6)
-        reply = payload.get("reply")
-        if not isinstance(reply, str) or not reply.strip():
-            raise LLMError("empty reply")
+        payload, raw = llm.chat_loose(_CHAT_SYSTEM, "\n\n".join(context), temperature=0.6)
     except LLMError as exc:
         # Never swallow the reason: "couldn't reach the model" with no cause is
         # the least useful sentence this app can produce.
         log.warning("chat reply failed: %s", exc)
         return (f"The model endpoint failed: {exc}", [])
+
+    reply = payload.get("reply") if payload else None
+    if not isinstance(reply, str) or not reply.strip():
+        # The model ignored the JSON wrapper and answered in prose. The prose
+        # is the answer; only the optional memory extraction is lost.
+        reply = raw
+    if not reply.strip():
+        return ("The model returned an empty answer. Try again.", [])
+
     remember = [
         {"kind": item.get("kind", "appliance"), "text": str(item.get("text", "")).strip()}
-        for item in (payload.get("remember") or [])
+        for item in ((payload or {}).get("remember") or [])
         if isinstance(item, dict) and str(item.get("text", "")).strip()
     ]
     return reply.strip(), remember
@@ -247,12 +254,20 @@ def _run_turn(
         )
         library = library_as_recipes(library_rows)
 
+    # Hardware facts the model must not invent, added to the profile it sees.
+    hardware = notes_for(
+        profile.get("appliances", ""), " ".join(plan["constraints"]), body.message
+    )
+    if hardware:
+        profile = {**profile, "hardware": hardware}
+
     try:
         result = research(
             llm=llm,
             settings=settings,
             queries=plan["queries"],
             constraints=plan["constraints"] or [body.message],
+            request=body.message,
             profile=profile,
             library=library,
             emit=emit,

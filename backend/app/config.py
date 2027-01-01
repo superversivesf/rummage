@@ -44,6 +44,8 @@ class Settings(BaseSettings):
     loop_min_recipes: int = 2
     loop_max_pages: int = 8
     loop_max_queries: int = 5
+    # Pages per turn allowed a model extraction, for sites with no JSON-LD.
+    loop_max_model_pages: int = 3
 
     # Page fetch bounds.
     page_text_cap: int = 12000
