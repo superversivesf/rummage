@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Env and secrets
+.env
+*.sqlite
+*.sqlite-*
+data/
+
+# Node / PWA build
+node_modules/
+dist/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
