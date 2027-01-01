@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#12100e">
+  <title>Rummage</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🍳</text></svg>">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" title="Rummage">
+      <span class="mark">R</span>
+      <h1>Rummage</h1>
+    </div>
+    <nav>
+      <button data-view="chat" class="tab active">Chat</button>
+      <button data-view="library" class="tab">Library</button>
+      <button data-view="kitchen" class="tab">Kitchen</button>
+      <button id="logout" class="ghost" hidden>Sign out</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Login -->
+    <section id="auth" class="panel" hidden>
+      <h2>Who's cooking?</h2>
+      <form id="auth-form">
+        <label>Username <input name="username" autocomplete="username" required></label>
+        <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+        <label id="household-field" hidden>Household name <input name="household_name"></label>
+        <label id="invite-field" hidden>Invite code <input name="invite_code"></label>
+        <div class="row">
+          <button type="submit" class="primary">Sign in</button>
+          <button type="button" id="mode-first" class="ghost">First run</button>
+          <button type="button" id="mode-join" class="ghost">Join household</button>
+        </div>
+        <p id="auth-error" class="error" hidden></p>
+      </form>
+    </section>
+
+    <!-- Chat -->
+    <section id="chat" class="panel" hidden>
+      <div id="thread" class="thread"></div>
+      <form id="chat-form" class="composer">
+        <textarea id="message" rows="2" placeholder="I have chicken and want something Asian for the slow cooker…" required></textarea>
+        <button type="submit" class="primary" id="send">Ask</button>
+      </form>
+      <p class="hint" id="chat-hint"></p>
+    </section>
+
+    <!-- Library -->
+    <section id="library" class="panel" hidden>
+      <form id="search-form" class="row">
+        <input id="search" placeholder="Search the library (ingredient, dish, method)">
+        <button class="ghost" type="submit">Search</button>
+      </form>
+      <div id="recipe-list"></div>
+    </section>
+
+    <!-- Kitchen profile -->
+    <section id="kitchen" class="panel" hidden>
+      <h2>My kitchen</h2>
+      <p class="hint">Rummage notes appliances you mention, then shows them here. Edit freely — this is what it thinks you cook with.</p>
+      <form id="profile-form">
+        <label>Appliances <textarea name="appliances" rows="2" placeholder="Ninja Creami, slow cooker, air fryer"></textarea></label>
+        <label>Diet <textarea name="diet" rows="2" placeholder="no shellfish"></textarea></label>
+        <label>Dislikes <textarea name="dislikes" rows="2" placeholder="coriander"></textarea></label>
+        <button class="primary" type="submit">Save</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

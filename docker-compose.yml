@@ -1,0 +1,19 @@
+services:
+  backend:
+    build: ./backend
+    env_file: .env
+    ports:
+      # Loopback only. Put nginx (or an SSH tunnel) in front for anything
+      # beyond this machine. 8010 so it can sit beside cook-clone on 8000.
+      - "127.0.0.1:8010:8000"
+    volumes:
+      - ./data:/data
+    extra_hosts:
+      # Lets the container reach an Ollama running on the host.
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
