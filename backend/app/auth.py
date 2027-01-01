@@ -112,6 +112,18 @@ class JoinBody(BaseModel):
 router = APIRouter(prefix="/auth", tags=["auth"])
 
 
+@router.get("/initialized")
+def initialized(request: Request) -> dict[str, bool]:
+    """Whether any user exists yet.
+
+    The client asks this on load so a fresh install offers "create the
+    household" instead of a sign-in form nobody could possibly satisfy.
+    """
+    with closing(get_conn(request.app.state.settings.data_dir)) as conn:
+        row = conn.execute("SELECT 1 FROM users LIMIT 1").fetchone()
+    return {"initialized": row is not None}
+
+
 @router.post("/first-user")
 def first_user(body: FirstUserBody, request: Request) -> dict[str, str]:
     """Register the very first user, creating their household; 409 if any
@@ -127,7 +139,10 @@ def first_user(body: FirstUserBody, request: Request) -> dict[str, str]:
         conn.execute("BEGIN IMMEDIATE")
         try:
             if conn.execute("SELECT 1 FROM users LIMIT 1").fetchone() is not None:
-                raise HTTPException(status_code=409, detail="first user already exists")
+                raise HTTPException(
+                    status_code=409,
+                    detail="a household already exists - sign in instead",
+                )
             result = conn.execute(
                 "INSERT INTO households(name, invite_code) VALUES (?, ?)",
                 (body.household_name, secrets.token_urlsafe(8)),
@@ -145,7 +160,8 @@ def first_user(body: FirstUserBody, request: Request) -> dict[str, str]:
             if conn.in_transaction:
                 conn.execute("ROLLBACK")
             raise HTTPException(
-                status_code=409, detail="first user already exists"
+                status_code=409,
+                detail="a household already exists - sign in instead",
             ) from None
         except BaseException:
             if conn.in_transaction:

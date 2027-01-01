@@ -39,7 +39,7 @@ async function api(path, options = {}) {
 
 /* ---------------------------------------------------------------- auth --- */
 
-function showAuth(message) {
+async function showAuth(message) {
   $('#auth').hidden = false;
   $('#chat').hidden = true;
   $('#library').hidden = true;
@@ -49,14 +49,30 @@ function showAuth(message) {
   const error = $('#auth-error');
   error.hidden = !message;
   error.textContent = message || '';
+
+  // A fresh install has no household, so offer to create one instead of a
+  // sign-in form that could not possibly succeed.
+  try {
+    const { initialized } = await fetch('/auth/initialized').then((r) => r.json());
+    setAuthMode(initialized ? 'login' : 'first');
+  } catch {
+    setAuthMode('login');
+  }
 }
 
 function setAuthMode(mode) {
   state.authMode = mode;
   $('#household-field').hidden = mode !== 'first';
   $('#invite-field').hidden = mode !== 'join';
-  $('#mode-first').classList.toggle('primary', mode === 'first');
-  $('#mode-join').classList.toggle('primary', mode === 'join');
+  $('#auth-submit').textContent = {
+    login: 'Sign in',
+    first: 'Create household',
+    join: 'Join household',
+  }[mode];
+  $('#auth-title').textContent = mode === 'first' ? 'Set up your kitchen' : "Who's cooking?";
+  $('#mode-first').hidden = mode !== 'login';
+  $('#mode-join').hidden = mode === 'join';
+  $('#mode-login').hidden = mode === 'login';
 }
 
 async function submitAuth(event) {
@@ -442,8 +458,18 @@ async function boot() {
 
 function wire() {
   $('#auth-form').addEventListener('submit', submitAuth);
-  $('#mode-first').addEventListener('click', () => setAuthMode(state.authMode === 'first' ? 'login' : 'first'));
-  $('#mode-join').addEventListener('click', () => setAuthMode(state.authMode === 'join' ? 'login' : 'join'));
+  $('#mode-first').addEventListener('click', (event) => {
+    event.preventDefault();
+    setAuthMode('first');
+  });
+  $('#mode-join').addEventListener('click', (event) => {
+    event.preventDefault();
+    setAuthMode('join');
+  });
+  $('#mode-login').addEventListener('click', (event) => {
+    event.preventDefault();
+    setAuthMode('login');
+  });
   $('#logout').addEventListener('click', signOut);
   $$('.tab').forEach((tab) => tab.addEventListener('click', () => showView(tab.dataset.view)));
   $('#chat-form').addEventListener('submit', send);

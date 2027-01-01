@@ -213,3 +213,21 @@ def test_recipes_are_household_scoped(tmp_path, monkeypatch):
 def test_secret_is_required(tmp_path):
     with pytest.raises(RuntimeError):
         create_app(Settings(data_dir=tmp_path, jwt_secret="  "))
+
+
+def test_initialized_flag_drives_the_first_run_screen(tmp_path, monkeypatch):
+    client = make_client(tmp_path, monkeypatch)
+    assert client.get("/auth/initialized").json() == {"initialized": False}
+    login(client)
+    assert client.get("/auth/initialized").json() == {"initialized": True}
+
+
+def test_second_first_run_says_sign_in_instead(tmp_path, monkeypatch):
+    client = make_client(tmp_path, monkeypatch)
+    login(client)
+    again = client.post(
+        "/auth/first-user",
+        json={"username": "jason", "password": "other", "household_name": "Home"},
+    )
+    assert again.status_code == 409
+    assert "sign in" in again.json()["detail"]

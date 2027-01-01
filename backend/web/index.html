@@ -25,17 +25,20 @@
   <main>
     <!-- Login -->
     <section id="auth" class="panel" hidden>
-      <h2>Who's cooking?</h2>
+      <h2 id="auth-title">Who's cooking?</h2>
       <form id="auth-form">
         <label>Username <input name="username" autocomplete="username" required></label>
         <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
-        <label id="household-field" hidden>Household name <input name="household_name"></label>
+        <label id="household-field" hidden>Household name <input name="household_name" placeholder="Home"></label>
         <label id="invite-field" hidden>Invite code <input name="invite_code"></label>
         <div class="row">
-          <button type="submit" class="primary">Sign in</button>
-          <button type="button" id="mode-first" class="ghost">First run</button>
-          <button type="button" id="mode-join" class="ghost">Join household</button>
+          <button type="submit" class="primary" id="auth-submit">Sign in</button>
         </div>
+        <p class="hint">
+          <a href="#" id="mode-first" hidden>Create the household instead</a>
+          <a href="#" id="mode-join" hidden>Join with an invite code</a>
+          <a href="#" id="mode-login" hidden>Back to sign in</a>
+        </p>
         <p id="auth-error" class="error" hidden></p>
       </form>
     </section>
