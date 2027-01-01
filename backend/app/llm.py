@@ -139,10 +139,16 @@ class LLM:
         except (KeyError, IndexError, TypeError, ValueError) as exc:
             raise LLMError(f"llm returned an unexpected body: {exc!r}") from exc
 
-    def chat_json(
+    def chat_loose(
         self, system: str, user: str, temperature: float = 0.1, timeout: float | None = None
-    ) -> dict:
-        """One chat call forced toward JSON, parsed into an object."""
+    ) -> tuple[dict | None, str]:
+        """One call that asks for JSON but accepts prose.
+
+        Local models routinely ignore ``response_format`` and answer in
+        sentences. The sentences are usually a perfectly good answer to the
+        cook; only the optional extras around them (a "remember" list) are
+        lost. Returns ``(parsed_or_None, raw_text)``.
+        """
         content = self.chat(system, user, temperature=temperature, json_mode=True, timeout=timeout)
         for candidate in (content, _strip_fences(content), _first_object(content)):
             if not candidate:
@@ -152,5 +158,14 @@ class LLM:
             except ValueError:
                 continue
             if isinstance(parsed, dict):
-                return parsed
-        raise LLMError(f"llm returned unusable JSON: {content[:300]!r}")
+                return parsed, content
+        return None, content
+
+    def chat_json(
+        self, system: str, user: str, temperature: float = 0.1, timeout: float | None = None
+    ) -> dict:
+        """Where the shape is truly required: raises instead of accepting prose."""
+        parsed, content = self.chat_loose(system, user, temperature=temperature, timeout=timeout)
+        if parsed is None:
+            raise LLMError(f"llm returned unusable JSON: {content[:300]!r}")
+        return parsed

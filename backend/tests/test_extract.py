@@ -103,3 +103,24 @@ def test_private_hosts_are_refused():
             assert "private host" in str(exc)
         else:
             raise AssertionError(f"{url} should have been refused")
+
+
+def test_trailing_parenthetical_is_prep_not_name():
+    item = parse_ingredient_line("2 pounds chicken thighs (boneless, skinless)")
+    assert item.quantity == "2"
+    assert item.unit == "pounds"
+    assert item.name == "chicken thighs"
+    assert item.prep == "boneless, skinless"
+
+
+def test_malformed_paren_comma_from_real_pages():
+    # dinnerthendessert.com publishes exactly this shape.
+    item = parse_ingredient_line("2 large eggs (, beaten)")
+    assert item.name == "large eggs"
+    assert item.prep == "beaten"
+
+
+def test_comma_inside_parentheses_does_not_split_the_name():
+    item = parse_ingredient_line("1 can tomatoes (whole, peeled)")
+    assert item.name == "tomatoes"
+    assert item.prep == "whole, peeled"

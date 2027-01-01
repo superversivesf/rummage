@@ -107,9 +107,27 @@ def parse_ingredient_line(line: str) -> Ingredient:
             name = tail.strip()
 
     prep: str | None = None
-    if "," in name:
-        name, _, prep = name.partition(",")
-        name, prep = name.strip(), prep.strip() or None
+    # A trailing parenthetical is prep: "chicken thighs (boneless, skinless)",
+    # and these sites also publish a malformed "(, boneless, skinless)".
+    paren = re.search(r"\s*\(([^()]*)\)\s*$", name)
+    if paren:
+        inner = paren.group(1).strip().lstrip(",;").strip()
+        name = name[: paren.start()].strip()
+        prep = inner or None
+    # Otherwise a comma outside parentheses is prep: "salt, to taste".
+    if prep is None:
+        depth = 0
+        for index, char in enumerate(name):
+            if char == "(":
+                depth += 1
+            elif char == ")":
+                depth = max(0, depth - 1)
+            elif char == "," and depth == 0:
+                name, prep = name[:index].strip(), name[index + 1 :].strip() or None
+                break
+    # Never leave an unclosed group dangling in the name.
+    if name.count("(") > name.count(")"):
+        name = name[: name.rfind("(")].strip()
 
     return Ingredient(
         name=name.strip() or raw,

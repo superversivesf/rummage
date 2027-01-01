@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
 import queue
 import sqlite3
 import threading
@@ -31,6 +32,7 @@ from app.loop import plan_turn, research
 from app.recipes import library_as_recipes, search_library
 
 router = APIRouter(tags=["chat"])
+log = logging.getLogger("app.chat")
 
 _RECENT_TURNS = 6
 
@@ -162,11 +164,11 @@ def _chat_reply(
         reply = payload.get("reply")
         if not isinstance(reply, str) or not reply.strip():
             raise LLMError("empty reply")
-    except LLMError:
-        return (
-            "I couldn't reach the model just then. Check the endpoint and try again.",
-            [],
-        )
+    except LLMError as exc:
+        # Never swallow the reason: "couldn't reach the model" with no cause is
+        # the least useful sentence this app can produce.
+        log.warning("chat reply failed: %s", exc)
+        return (f"The model endpoint failed: {exc}", [])
     remember = [
         {"kind": item.get("kind", "appliance"), "text": str(item.get("text", "")).strip()}
         for item in (payload.get("remember") or [])
@@ -338,7 +340,8 @@ def chat(
                 emit=emit,
             )
         except Exception as exc:  # noqa: BLE001
-            emit({"type": "error", "message": f"the turn failed: {type(exc).__name__}"})
+            log.exception("turn failed")
+            emit({"type": "error", "message": f"the turn failed: {type(exc).__name__}: {exc}"})
             emit({"type": "done"})
 
     threading.Thread(target=work, daemon=True).start()
