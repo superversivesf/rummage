@@ -293,6 +293,9 @@ def _run_turn(
         if added:
             emit({"type": "remember", "items": added})
         meta = {
+            # The card rides with the message: a resumed thread that showed
+            # prose but lost the recipe would be a worse thread than none.
+            "card": result.recipe.model_dump() if result.recipe else None,
             "queries": plan["queries"],
             "constraints": plan["constraints"],
             "sources": [{"title": s.title, "url": s.url} for s in result.sources[:6]],

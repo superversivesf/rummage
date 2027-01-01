@@ -136,3 +136,6 @@ a:hover { text-decoration: underline; }
   border-radius: 0.4rem;
   max-width: 92%;
 }
+
+.thread-head { justify-content: space-between; }
+.thread-head .hint { flex: 1; }

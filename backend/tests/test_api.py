@@ -275,3 +275,19 @@ def test_no_search_engine_warns_before_inventing(tmp_path, monkeypatch):
     assert "SEARXNG" in warnings[0]["message"]
     card = next(e for e in events if e["type"] == "card")
     assert card["recipe"]["mode"] == "invented"
+
+
+def test_the_card_is_stored_with_the_turn(tmp_path, monkeypatch):
+    client = make_client(tmp_path, monkeypatch)
+    headers = login(client)
+    events = events_of(
+        client.post("/chat", json={"message": "asian chicken"}, headers=headers)
+    )
+    conversation_id = events[0]["id"]
+
+    detail = client.get(f"/conversations/{conversation_id}", headers=headers).json()
+    assistant = detail["messages"][-1]
+    assert assistant["role"] == "assistant"
+    # A resumed thread must be able to redraw the recipe, not just the prose.
+    assert assistant["meta"]["card"]["title"] == "Slow Cooker Ginger Chicken"
+    assert assistant["meta"]["sources"][0]["url"] == "https://example.com/ginger-chicken"

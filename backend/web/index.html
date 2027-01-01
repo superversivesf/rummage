@@ -17,6 +17,7 @@
     <nav id="nav" hidden>
       <button data-view="chat" class="tab active">Chat</button>
       <button data-view="library" class="tab">Library</button>
+      <button data-view="history" class="tab">History</button>
       <button data-view="kitchen" class="tab">Kitchen</button>
       <button id="logout" class="ghost" hidden>Sign out</button>
     </nav>
@@ -46,6 +47,10 @@
 
     <!-- Chat -->
     <section id="chat" class="panel" hidden>
+      <div class="row thread-head">
+        <span id="thread-title" class="hint"></span>
+        <button id="new-chat" class="ghost">New chat</button>
+      </div>
       <div id="thread" class="thread"></div>
       <form id="chat-form" class="composer">
         <textarea id="message" rows="2" placeholder="I have chicken and want something Asian for the slow cooker…" required></textarea>
@@ -61,6 +66,13 @@
         <button class="ghost" type="submit">Search</button>
       </form>
       <div id="recipe-list"></div>
+    </section>
+
+    <!-- History -->
+    <section id="history" class="panel" hidden>
+      <h2>Past chats</h2>
+      <p class="hint">Picking one up puts it back in the chat, cards and all.</p>
+      <div id="history-list"></div>
     </section>
 
     <!-- Kitchen profile -->

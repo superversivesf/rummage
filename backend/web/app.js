@@ -43,6 +43,7 @@ async function showAuth(message) {
   $('#auth').hidden = false;
   $('#chat').hidden = true;
   $('#library').hidden = true;
+  $('#history').hidden = true;
   $('#kitchen').hidden = true;
   $('#logout').hidden = true;
   $('#nav').hidden = true;
@@ -118,9 +119,11 @@ function showView(view) {
   $('#auth').hidden = true;
   $('#chat').hidden = view !== 'chat';
   $('#library').hidden = view !== 'library';
+  $('#history').hidden = view !== 'history';
   $('#kitchen').hidden = view !== 'kitchen';
   $$('.tab').forEach((tab) => tab.classList.toggle('active', tab.dataset.view === view));
   if (view === 'library') loadLibrary();
+  if (view === 'history') loadHistory();
   if (view === 'kitchen') loadProfile();
 }
 
@@ -322,6 +325,9 @@ async function send(event) {
   if (!message) return;
   input.value = '';
   bubble('user', message);
+  if (!$('#thread-title').textContent) {
+    $('#thread-title').textContent = message.length > 60 ? `${message.slice(0, 60)}…` : message;
+  }
   const list = progressList();
   $('#send').disabled = true;
 
@@ -454,6 +460,70 @@ function editControls(recipe, card) {
   return box;
 }
 
+/* --------------------------------------------------------------- history -- */
+
+async function loadHistory() {
+  const list = $('#history-list');
+  let items = [];
+  try {
+    items = await api('/conversations');
+  } catch (error) {
+    list.innerHTML = `<p class="error">${esc(error.message)}</p>`;
+    return;
+  }
+  if (!items.length) {
+    list.innerHTML = '<p class="hint">No chats yet.</p>';
+    return;
+  }
+  list.innerHTML = '';
+  for (const item of items) {
+    const row = document.createElement('div');
+    row.className = 'recipe-row';
+    row.innerHTML = `
+      <div>
+        <div>${esc(item.title || 'Untitled chat')}</div>
+        <div class="sub">${esc((item.updated_at || '').slice(0, 16))} · ${item.messages} message(s)</div>
+      </div>`;
+    row.addEventListener('click', () => openConversation(item.id));
+    list.append(row);
+  }
+}
+
+async function openConversation(id) {
+  let conversation;
+  try {
+    conversation = await api(`/conversations/${id}`);
+  } catch (error) {
+    window.alert(`Could not open that chat: ${error.message}`);
+    return;
+  }
+  state.conversationId = conversation.id;
+  $('#thread').replaceChildren();
+  for (const message of conversation.messages) {
+    if (message.role === 'user') {
+      bubble('user', message.content);
+      continue;
+    }
+    if (message.content) bubble('assistant', message.content);
+    // The card is stored with the turn, so a resumed thread shows the recipe
+    // it produced instead of a reply that talks about a recipe you cannot see.
+    if (message.meta && message.meta.card) {
+      $('#thread').append(recipeCard(message.meta.card, message.meta.sources || []));
+    }
+  }
+  $('#thread-title').textContent = conversation.title || '';
+  showView('chat');
+  scrollThread();
+}
+
+function newChat() {
+  state.conversationId = null;
+  $('#thread').replaceChildren();
+  $('#thread-title').textContent = '';
+  showView('chat');
+  $('#message').focus();
+}
+
 /* ------------------------------------------------------------------ boot -- */
 
 async function checkCapabilities() {
@@ -504,6 +574,7 @@ function wire() {
   $('#logout').addEventListener('click', signOut);
   $$('.tab').forEach((tab) => tab.addEventListener('click', () => showView(tab.dataset.view)));
   $('#chat-form').addEventListener('submit', send);
+  $('#new-chat').addEventListener('click', newChat);
   $('#message').addEventListener('keydown', (event) => {
     if (event.key === 'Enter' && !event.shiftKey) send(event);
   });
