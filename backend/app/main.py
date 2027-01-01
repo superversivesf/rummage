@@ -76,6 +76,23 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     def health() -> dict[str, str]:
         return {"status": "ok"}
 
+    @app.get("/config")
+    def public_config() -> dict[str, str]:
+        """What this instance can actually do.
+
+        The client uses this to say "no search engine" *before* a turn, rather
+        than letting a silently invented recipe look like a searched one.
+        Nothing secret goes here.
+        """
+        engine = (
+            "searxng"
+            if settings.searxng_url
+            else "morphic"
+            if settings.morphic_url
+            else "none"
+        )
+        return {"search": engine, "model": settings.llm_model}
+
     # Mounted last: the API routes above win, everything else is the PWA.
     web_dist = settings.web_dist_dir
     if web_dist and (dist := Path(web_dist)).is_dir():

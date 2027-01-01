@@ -1,7 +1,27 @@
 services:
+  # Bundled so `docker compose up` gives a working search engine, not an
+  # assistant that can only invent recipes. Replace the secret_key in
+  # searxng/settings.yml with your own.
+  searxng:
+    image: docker.io/searxng/searxng:latest
+    restart: unless-stopped
+    ports:
+      # Loopback only, like the app. 8888 on the host so it does not collide
+      # with anything already on 8080.
+      - "127.0.0.1:8888:8080"
+    volumes:
+      - ./searxng:/etc/searxng
+    environment:
+      - SEARXNG_BASE_URL=http://localhost:8888/
+
   backend:
     build: ./backend
     env_file: .env
+    environment:
+      # Overrides .env so the container talks to the bundled instance by name.
+      RUMMAGE_SEARXNG_URL: http://searxng:8080
+    depends_on:
+      - searxng
     ports:
       # Loopback only. Put nginx (or an SSH tunnel) in front for anything
       # beyond this machine. 8010 so it can sit beside cook-clone on 8000.

@@ -35,8 +35,8 @@ Every card says which it is.
 
 ## Quickstart
 
-You need Docker, an OpenAI-compatible model endpoint, and (for web search) a
-SearXNG instance.
+You need Docker and an OpenAI-compatible model endpoint. A SearXNG comes
+bundled, because an assistant that cannot search can only invent.
 
 ```sh
 git clone https://github.com/superversivesf/rummage
@@ -85,18 +85,41 @@ plans and cleaner JSON, and nothing else in the app needs to change.
 
 ## Search
 
-Rummage searches with SearXNG's JSON API:
+`docker compose up` starts a SearXNG alongside the app and points Rummage at
+it. Two things in `searxng/settings.yml` matter: the `json` format must stay
+enabled, and the `secret_key` should be replaced with your own
+(`openssl rand -hex 32`).
+
+Already running SearXNG, or running without Docker? Point at it directly:
 
 ```sh
-RUMMAGE_SEARXNG_URL=http://searxng:8080
+RUMMAGE_SEARXNG_URL=http://127.0.0.1:8888
 ```
 
-Without it, the app still chats, still searches your saved library, and says
-plainly that it found no web results rather than making something up. If you
-run Morphic, its research chat can serve as a second search path:
+Without a search engine the app still chats and still searches your saved
+library, but it cannot look anything up. It says so: a banner at the top of
+the chat, a warning in the turn itself, and invented recipes are badged. If
+you run Morphic, its research chat can serve as a second search path:
 
 ```sh
 RUMMAGE_MORPHIC_URL=http://host.docker.internal:3000
+```
+
+### SearXNG without Docker (macOS)
+
+```sh
+mkdir -p ~/.local/share/searxng && cd ~/.local/share/searxng
+git clone --depth 1 https://github.com/searxng/searxng src
+python3.12 -m venv venv
+venv/bin/pip install -r src/requirements.txt -r src/requirements-server.txt
+venv/bin/pip install --no-build-isolation -e src
+```
+
+Then copy this repo's `searxng/settings.yml` next to it, and run:
+
+```sh
+SEARXNG_SETTINGS_PATH=~/.local/share/searxng/settings.yml \
+  ~/.local/share/searxng/venv/bin/python -m searx.webapp
 ```
 
 ## How the research loop works

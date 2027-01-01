@@ -262,6 +262,14 @@ function handleEvent(event, list) {
     case 'remember':
       showRememberChips(event.items);
       break;
+    case 'warning': {
+      const node = document.createElement('div');
+      node.className = 'callout';
+      node.textContent = `⚠ ${event.message}`;
+      $('#thread').append(node);
+      scrollThread();
+      break;
+    }
     case 'error':
       bubble('assistant', `⚠ ${event.message}`);
       break;
@@ -443,6 +451,23 @@ function editControls(recipe, card) {
 
 /* ------------------------------------------------------------------ boot -- */
 
+async function checkCapabilities() {
+  try {
+    const config = await fetch('/config').then((r) => r.json());
+    const banner = $('#banner');
+    if (config.search === 'none') {
+      banner.hidden = false;
+      banner.textContent =
+        'No search engine configured. Rummage can chat and search your saved ' +
+        'library, but it cannot look anything up, so any recipe it gives you ' +
+        'is invented. Set RUMMAGE_SEARXNG_URL and restart to fix this.';
+    } else {
+      banner.hidden = true;
+      banner.textContent = '';
+    }
+  } catch { /* capability reporting is not worth failing boot over */ }
+}
+
 async function boot() {
   if (!state.token) { showAuth(); return; }
   try {
@@ -452,6 +477,7 @@ async function boot() {
   }
   $('#logout').hidden = false;
   $('#nav').hidden = false;
+  await checkCapabilities();
   showView('chat');
   $('#message').focus();
 }

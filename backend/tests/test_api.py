@@ -34,6 +34,23 @@ FOUND_RECIPE = {
 }
 
 
+INVENTED_RECIPE = {
+    "mode": "invented",
+    "title": "Invented Asian Braise",
+    "source_url": None,
+    "servings": 4,
+    "time_note": "6 hr",
+    "equipment": ["slow cooker"],
+    "ingredients": [
+        {"name": "chicken thighs", "quantity": "8", "unit": None, "prep": None, "guessed": True},
+        {"name": "soy sauce", "quantity": "0.33", "unit": "cup", "prep": None, "guessed": True},
+        {"name": "honey", "quantity": "2", "unit": "tbsp", "prep": None, "guessed": True},
+    ],
+    "steps": [{"text": "Mix the sauce."}, {"text": "Cook on low for six hours."}],
+    "gaps": [{"field": "other", "note": "amounts are reasoned, not read"}],
+}
+
+
 class FakeLLM:
     """Routes on the system prompt, which is how the app partitions its calls."""
 
@@ -50,7 +67,9 @@ class FakeLLM:
                     "remember": [{"kind": "appliance", "text": "slow cooker"}],
                 }
             return {"intent": "chat", "queries": [], "constraints": [], "remember": []}
-        if "final recipe" in system or "nothing usable" in system:
+        if "nothing usable" in system:
+            return {"reply": "This one is invented, not found.", "recipe": INVENTED_RECIPE}
+        if "final recipe" in system:
             return {"reply": "Here is one from a real page.", "recipe": FOUND_RECIPE}
         if "refining a recipe web search" in system:
             return {"queries": ["ginger chicken slow cooker recipe"]}
@@ -231,3 +250,28 @@ def test_second_first_run_says_sign_in_instead(tmp_path, monkeypatch):
     )
     assert again.status_code == 409
     assert "sign in" in again.json()["detail"]
+
+
+def test_config_reports_whether_search_exists(tmp_path, monkeypatch):
+    client = make_client(tmp_path, monkeypatch)
+    assert client.get("/config").json()["search"] == "searxng"
+
+    bare = create_app(
+        Settings(data_dir=tmp_path / "bare", jwt_secret="test-secret-0123456789abcdef0123456789")
+    )
+    assert TestClient(bare).get("/config").json()["search"] == "none"
+
+
+def test_no_search_engine_warns_before_inventing(tmp_path, monkeypatch):
+    client = make_client(tmp_path, monkeypatch)
+    headers = login(client)
+    # Simulate an instance with no engine at all: the loop must say so, not
+    # slide quietly from "found nothing" to "invented something".
+    monkeypatch.setattr(loop_mod, "search_many", lambda *a, **k: SearchOutcome())
+
+    events = events_of(client.post("/chat", json={"message": "asian chicken"}, headers=headers))
+    warnings = [e for e in events if e["type"] == "warning"]
+    assert warnings, "a turn with no search engine must warn"
+    assert "SEARXNG" in warnings[0]["message"]
+    card = next(e for e in events if e["type"] == "card")
+    assert card["recipe"]["mode"] == "invented"

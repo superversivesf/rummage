@@ -50,9 +50,13 @@ When research, write 3 to 5 web search queries along three axes: the literal
 dish, the technique or constraint, and the equipment. Queries are what a cook
 would type into a search engine, with no quotes or operators.
 
-Also return any durable facts about the cook's kitchen implied by the message:
-an appliance they said they were using, a diet, a dislike. Only things they
-actually said; never guess, and most messages carry none.
+Also return any durable facts about the cook's kitchen implied by the message.
+Only things they actually said; never guess, and most messages carry none:
+  appliance - a machine they say they are using or own.
+  diet      - a rule they eat by.
+  dislike   - a food they avoid, OR a thing they say they do not have. "I do
+              not have an air fryer" is a dislike ("no air fryer"), never an
+              appliance - the appliance list is what they can cook with.
 
 Answer with strict JSON only:
 {"intent": "chat"|"research",
@@ -370,6 +374,24 @@ def research(
                 ],
             }
         )
+        if not outcome.engine:
+            emit(
+                {
+                    "type": "warning",
+                    "message": (
+                        "No search engine answered, so I could not look anything "
+                        "up. Set RUMMAGE_SEARXNG_URL and restart to search the web; "
+                        "without it this recipe is invented, not found."
+                    ),
+                }
+            )
+        elif not outcome.hits:
+            emit(
+                {
+                    "type": "warning",
+                    "message": f"{outcome.engine} returned no results for these queries.",
+                }
+            )
         if outcome.hits:
             found.extend(gather(outcome.hits))
 

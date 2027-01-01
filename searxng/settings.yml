@@ -1,0 +1,22 @@
+use_default_settings: true
+
+# Rummage needs a SearXNG that answers the JSON API, which is not on by
+# default. Everything else here is a sane single-household setup.
+
+general:
+  instance_name: "Rummage search"
+
+server:
+  # Replace with your own random string before exposing this to anything.
+  #   openssl rand -hex 32
+  secret_key: "change-me-please-0123456789abcdef0123456789abcdef"
+  # The household's own instance: no rate limiter, no public listing.
+  limiter: false
+  public_instance: false
+  image_proxy: false
+
+search:
+  safe_search: 0
+  formats:
+    - html
+    - json

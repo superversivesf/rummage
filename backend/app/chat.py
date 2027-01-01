@@ -48,7 +48,9 @@ inventing a recipe.
 
 If the message reveals a durable fact about their kitchen, add it to
 "remember" as {"kind": "appliance"|"diet"|"dislike", "text": str}. Only facts
-they actually stated. Most turns have none.
+they actually stated, and most turns have none. An appliance is a machine they
+own or are using; something they say they do NOT have belongs in "dislike"
+("no air fryer"), because the appliance list is what they can cook with.
 
 Answer with strict JSON only: {"reply": str, "remember": [{"kind": str, "text": str}]}"""
 
