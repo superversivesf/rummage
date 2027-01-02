@@ -170,14 +170,27 @@ def run_case_on(model: str, case: Case, cache: SearchCache) -> dict[str, Any]:
     }
 
 
+def unreachable(row: dict[str, Any]) -> bool:
+    """Did the request never reach the model?
+
+    A turn that fails on DNS or a socket has zero tokens: no prompt was ever
+    billed. That is the network, not the model, and it must not be scored as a
+    model failure - otherwise a dropped connection reads as a stupid model.
+    """
+    return not row["ok"] and row["tokens_in"] == 0
+
+
 def summarise(rows: list[dict[str, Any]]) -> str:
+    clean = [row for row in rows if not unreachable(row)]
+    dropped = len(rows) - len(clean)
+
     by_model: dict[str, list[dict[str, Any]]] = {}
-    for row in rows:
+    for row in clean:
         by_model.setdefault(row["model"], []).append(row)
 
     lines = [
-        "| model | pass | avg s | in tok | out tok | $/turn | $/success |",
-        "| --- | --- | --- | --- | --- | --- | --- |",
+        "| model | pass | avg s | in tok | out tok | $/turn | $/success | recipes per $300 |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     table = []
     for model, results in by_model.items():
@@ -188,14 +201,43 @@ def summarise(rows: list[dict[str, Any]]) -> str:
         avg_out = sum(r["tokens_out"] for r in results) / n
         per_turn = sum(r["cost"] for r in results) / n
         per_success = (sum(r["cost"] for r in results) / passed) if passed else float("inf")
-        table.append((per_success, model, passed, n, avg_s, avg_in, avg_out, per_turn))
+        table.append(
+            {
+                "model": model, "passed": passed, "n": n, "avg_s": avg_s,
+                "avg_in": avg_in, "avg_out": avg_out,
+                "per_turn": per_turn, "per_success": per_success,
+            }
+        )
 
-    table.sort(key=lambda row: (row[0], -row[2]))
-    for per_success, model, passed, n, avg_s, avg_in, avg_out, per_turn in table:
-        cost_per_success = "n/a" if per_success == float("inf") else f"${per_success:.5f}"
+    # A model whose run lost cases to the network is only partly measured; say
+    # so in the table rather than quietly ranking it on a short sample.
+    partial = {
+        model
+        for model in {row["model"] for row in rows}
+        if len(by_model.get(model, [])) < len({row["case"] for row in rows})
+    }
+
+    # Quality first: a cheap model that fails is not a bargain, it is a second
+    # question and another two minutes of the cook's evening.
+    table.sort(key=lambda row: (-row["passed"] / row["n"], row["per_success"], row["avg_s"]))
+    for row in table:
+        per_success = row["per_success"]
+        if per_success == float("inf"):
+            cost_per_success, affordable = "n/a", "n/a"
+        else:
+            cost_per_success = f"${per_success:.5f}"
+            # A month's usage credits, spent on nothing but recipes.
+            affordable = f"{300 / per_success:,.0f}" if per_success else "n/a"
+        flag = " *(partial: network)*" if row["model"] in partial else ""
         lines.append(
-            f"| {model} | {passed}/{n} | {avg_s:.0f} | {avg_in:.0f} | {avg_out:.0f} "
-            f"| ${per_turn:.5f} | {cost_per_success} |"
+            f"| {row['model']}{flag} | {row['passed']}/{row['n']} | {row['avg_s']:.0f} "
+            f"| {row['avg_in']:.0f} | {row['avg_out']:.0f} | ${row['per_turn']:.5f} "
+            f"| {cost_per_success} | {affordable} |"
+        )
+    if dropped:
+        lines.append("")
+        lines.append(
+            f"{dropped} turn(s) never reached the model (DNS/socket) and are excluded."
         )
     return "\n".join(lines)
 

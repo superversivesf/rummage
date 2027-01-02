@@ -250,13 +250,7 @@ def _parse_synthesis(payload: dict, mode: str) -> tuple[Recipe, str]:
         raise ValueError("no recipe object in synthesis output")
     node.setdefault("mode", mode)
     recipe = Recipe.model_validate(node)
-    if mode == "found" and not recipe.gaps:
-        recipe.gaps = [
-            Gap(field="ingredient_quantity", note=f"no amount stated for {i.name}")
-            for i in recipe.ingredients
-            if i.quantity is None
-        ]
-    return recipe, reply.strip()
+    return _ensure_gaps(recipe), reply.strip()
 
 
 def synthesize(
@@ -332,15 +326,33 @@ def _mentions(recipe: Recipe, appliance: str) -> bool:
     return mentions(haystack, appliance)
 
 
+def _ensure_gaps(recipe: Recipe) -> Recipe:
+    """Every unstated amount gets a gap, whether or not the model added any.
+
+    This used to run only when the model returned *no* gaps, so a model that
+    flagged one ingredient and missed "salt" left the rest silently unmarked.
+    The card then looked complete while quietly missing amounts - the exact
+    failure this app exists to avoid.
+    """
+    mentioned = " ".join(gap.note.lower() for gap in recipe.gaps)
+    for ingredient in recipe.ingredients:
+        if ingredient.quantity or not ingredient.name.strip():
+            continue
+        if ingredient.name.lower() in mentioned:
+            continue
+        recipe.gaps.append(
+            Gap(
+                field="ingredient_quantity",
+                note=f"no amount stated for {ingredient.name}",
+            )
+        )
+        mentioned += " " + ingredient.name.lower()
+    return recipe
+
+
 def _gaps_for(recipe: Recipe) -> Recipe:
     """Fill in the gap markers for a found recipe's unstated amounts."""
-    if not recipe.gaps:
-        recipe.gaps = [
-            Gap(field="ingredient_quantity", note=f"no amount stated for {i.name}")
-            for i in recipe.ingredients
-            if i.quantity is None
-        ]
-    return recipe
+    return _ensure_gaps(recipe)
 
 
 def _fetch_and_extract(

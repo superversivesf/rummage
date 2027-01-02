@@ -133,3 +133,25 @@ def test_gold_set_live():
     from tools.gold import main
 
     assert main([]) == 0
+
+
+def test_gaps_are_filled_even_when_the_model_already_added_some():
+    """The bug that made half the models look worse than they were."""
+    from app.loop import _ensure_gaps
+    from app.recipe_schema import Ingredient, Recipe
+
+    recipe = Recipe(
+        title="Ginger Chicken",
+        ingredients=[
+            Ingredient(name="chicken", quantity="8"),
+            Ingredient(name="ginger", quantity=None),
+            Ingredient(name="salt", quantity=None),
+        ],
+        steps=[],
+        gaps=[{"field": "ingredient_quantity", "note": "no amount stated for ginger"}],
+    )
+    marked = _ensure_gaps(recipe)
+    notes = " ".join(gap.note for gap in marked.gaps)
+    assert "ginger" in notes
+    assert "salt" in notes
+    assert len(marked.gaps) == 2  # ginger was already there, not duplicated

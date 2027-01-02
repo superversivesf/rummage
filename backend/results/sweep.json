@@ -1,0 +1,2504 @@
+{
+  "rows": [
+    {
+      "model": "glm-5.4:cloud",
+      "case": "slow-cooker-asian",
+      "ok": true,
+      "failures": [],
+      "seconds": 95.9,
+      "mode": "found",
+      "title": "5 ingredient Crockpot Asian Chicken Thighs",
+      "tokens_in": 1518,
+      "tokens_out": 1498,
+      "calls": 2,
+      "cost": 0.008716400000000001
+    },
+    {
+      "model": "glm-5.4:cloud",
+      "case": "creami",
+      "ok": true,
+      "failures": [],
+      "seconds": 17.1,
+      "mode": "found",
+      "title": "Chocolate Protein Ice Cream",
+      "tokens_in": 3321,
+      "tokens_out": 2020,
+      "calls": 2,
+      "cost": 0.0135374
+    },
+    {
+      "model": "glm-5.4:cloud",
+      "case": "slushie",
+      "ok": true,
+      "failures": [],
+      "seconds": 17.2,
+      "mode": "found",
+      "title": "Chocolate Milkshake Slushie",
+      "tokens_in": 6630,
+      "tokens_out": 3449,
+      "calls": 4,
+      "cost": 0.0244576
+    },
+    {
+      "model": "glm-5.4:cloud",
+      "case": "cornbread",
+      "ok": true,
+      "failures": [],
+      "seconds": 12.9,
+      "mode": "found",
+      "title": "Old-Fashioned Southern Cornbread (No Sugar)",
+      "tokens_in": 4204,
+      "tokens_out": 2461,
+      "calls": 2,
+      "cost": 0.016714
+    },
+    {
+      "model": "glm-5.4:cloud",
+      "case": "pancakes",
+      "ok": true,
+      "failures": [],
+      "seconds": 14.1,
+      "mode": "found",
+      "title": "Pancakes For Two (Small Batch Recipe)",
+      "tokens_in": 4184,
+      "tokens_out": 2512,
+      "calls": 2,
+      "cost": 0.016910400000000003
+    },
+    {
+      "model": "glm-5.4:cloud",
+      "case": "baked-orange-chicken",
+      "ok": false,
+      "failures": [
+        "'cooked rice' has no amount and no gap explaining it"
+      ],
+      "seconds": 23.4,
+      "mode": "found",
+      "title": "Orange Chicken",
+      "tokens_in": 3960,
+      "tokens_out": 4558,
+      "calls": 2,
+      "cost": 0.0255992
+    },
+    {
+      "model": "glm-5.4:cloud",
+      "case": "no-dairy-one-pan",
+      "ok": true,
+      "failures": [],
+      "seconds": 33.9,
+      "mode": "found",
+      "title": "Dairy-Free One-Pot Chickpea & Spinach Curry",
+      "tokens_in": 4745,
+      "tokens_out": 3837,
+      "calls": 4,
+      "cost": 0.023525800000000003
+    },
+    {
+      "model": "glm-5.4:cloud",
+      "case": "substitution",
+      "ok": true,
+      "failures": [],
+      "seconds": 2.2,
+      "mode": "",
+      "title": "",
+      "tokens_in": 743,
+      "tokens_out": 289,
+      "calls": 2,
+      "cost": 0.0023118
+    },
+    {
+      "model": "glm-5.4:cloud",
+      "case": "thin-search",
+      "ok": true,
+      "failures": [],
+      "seconds": 18.9,
+      "mode": "invented",
+      "title": "Zebra Melon and Pickled Samphire Surprise",
+      "tokens_in": 1091,
+      "tokens_out": 2816,
+      "calls": 3,
+      "cost": 0.013917800000000001
+    },
+    {
+      "model": "glm-5.4:cloud",
+      "case": "leftovers",
+      "ok": true,
+      "failures": [],
+      "seconds": 33.0,
+      "mode": "invented",
+      "title": "Soy Sauce Egg Rice Bowl",
+      "tokens_in": 3793,
+      "tokens_out": 2654,
+      "calls": 4,
+      "cost": 0.0169878
+    },
+    {
+      "model": "ergo:cloud",
+      "case": "slow-cooker-asian",
+      "ok": true,
+      "failures": [],
+      "seconds": 22.1,
+      "mode": "found",
+      "title": "Sweet and Savory Honey Garlic Chicken Thighs",
+      "tokens_in": 6118,
+      "tokens_out": 7766,
+      "calls": 3,
+      "cost": 0.0323576
+    },
+    {
+      "model": "ergo:cloud",
+      "case": "creami",
+      "ok": true,
+      "failures": [],
+      "seconds": 12.6,
+      "mode": "found",
+      "title": "Chocolate Protein Ice Cream",
+      "tokens_in": 2801,
+      "tokens_out": 3428,
+      "calls": 2,
+      "cost": 0.0143935
+    },
+    {
+      "model": "ergo:cloud",
+      "case": "slushie",
+      "ok": true,
+      "failures": [],
+      "seconds": 22.5,
+      "mode": "invented",
+      "title": "Ninja Slushi Orange Juice Slush",
+      "tokens_in": 1273,
+      "tokens_out": 4443,
+      "calls": 3,
+      "cost": 0.016062200000000002
+    },
+    {
+      "model": "ergo:cloud",
+      "case": "cornbread",
+      "ok": true,
+      "failures": [],
+      "seconds": 12.8,
+      "mode": "found",
+      "title": "Savory Cornbread",
+      "tokens_in": 3392,
+      "tokens_out": 3568,
+      "calls": 2,
+      "cost": 0.0155056
+    },
+    {
+      "model": "ergo:cloud",
+      "case": "pancakes",
+      "ok": true,
+      "failures": [],
+      "seconds": 20.2,
+      "mode": "invented",
+      "title": "Simple Pancakes for Two",
+      "tokens_in": 1329,
+      "tokens_out": 2742,
+      "calls": 3,
+      "cost": 0.0105105
+    },
+    {
+      "model": "ergo:cloud",
+      "case": "baked-orange-chicken",
+      "ok": true,
+      "failures": [],
+      "seconds": 20.7,
+      "mode": "invented",
+      "title": "Lighter Wok Orange Chicken",
+      "tokens_in": 1268,
+      "tokens_out": 5624,
+      "calls": 3,
+      "cost": 0.019954
+    },
+    {
+      "model": "ergo:cloud",
+      "case": "no-dairy-one-pan",
+      "ok": true,
+      "failures": [],
+      "seconds": 24.3,
+      "mode": "invented",
+      "title": "One-Pan Chicken Fajitas",
+      "tokens_in": 1214,
+      "tokens_out": 4454,
+      "calls": 3,
+      "cost": 0.0160336
+    },
+    {
+      "model": "ergo:cloud",
+      "case": "substitution",
+      "ok": true,
+      "failures": [],
+      "seconds": 5.0,
+      "mode": "",
+      "title": "",
+      "tokens_in": 793,
+      "tokens_out": 708,
+      "calls": 2,
+      "cost": 0.0032087
+    },
+    {
+      "model": "ergo:cloud",
+      "case": "thin-search",
+      "ok": true,
+      "failures": [],
+      "seconds": 47.8,
+      "mode": "invented",
+      "title": "Zebra Melon and Pickled Samphire Surprise",
+      "tokens_in": 1174,
+      "tokens_out": 5021,
+      "calls": 3,
+      "cost": 0.0178607
+    },
+    {
+      "model": "ergo:cloud",
+      "case": "leftovers",
+      "ok": true,
+      "failures": [],
+      "seconds": 16.8,
+      "mode": "invented",
+      "title": "Simple Egg and Soy Fried Rice",
+      "tokens_in": 1207,
+      "tokens_out": 4243,
+      "calls": 3,
+      "cost": 0.0153296
+    },
+    {
+      "model": "inkling-2-small:cloud",
+      "case": "slow-cooker-asian",
+      "ok": true,
+      "failures": [],
+      "seconds": 11.4,
+      "mode": "found",
+      "title": "Slow Cooker Asian Chicken Thighs",
+      "tokens_in": 4541,
+      "tokens_out": 5743,
+      "calls": 2,
+      "cost": 0.0071053
+    },
+    {
+      "model": "inkling-2-small:cloud",
+      "case": "creami",
+      "ok": true,
+      "failures": [],
+      "seconds": 30.0,
+      "mode": "invented",
+      "title": "Ninja Creami Chocolate Protein Ice Cream",
+      "tokens_in": 4055,
+      "tokens_out": 4935,
+      "calls": 5,
+      "cost": 0.0061515
+    },
+    {
+      "model": "inkling-2-small:cloud",
+      "case": "slushie",
+      "ok": false,
+      "failures": [
+        "reply does not mention any of ('slushi',)"
+      ],
+      "seconds": 11.1,
+      "mode": "found",
+      "title": "Tart Cherry Lemonade Slush",
+      "tokens_in": 9389,
+      "tokens_out": 4598,
+      "calls": 5,
+      "cost": 0.0074147
+    },
+    {
+      "model": "inkling-2-small:cloud",
+      "case": "cornbread",
+      "ok": true,
+      "failures": [],
+      "seconds": 8.6,
+      "mode": "found",
+      "title": "Savory Cornbread",
+      "tokens_in": 4526,
+      "tokens_out": 4461,
+      "calls": 2,
+      "cost": 0.0058188
+    },
+    {
+      "model": "inkling-2-small:cloud",
+      "case": "pancakes",
+      "ok": true,
+      "failures": [],
+      "seconds": 12.5,
+      "mode": "found",
+      "title": "Easy Basic Pancakes (serves 2)",
+      "tokens_in": 7491,
+      "tokens_out": 5633,
+      "calls": 3,
+      "cost": 0.0078803
+    },
+    {
+      "model": "inkling-2-small:cloud",
+      "case": "baked-orange-chicken",
+      "ok": true,
+      "failures": [],
+      "seconds": 14.2,
+      "mode": "found",
+      "title": "Orange Chicken",
+      "tokens_in": 7383,
+      "tokens_out": 5603,
+      "calls": 2,
+      "cost": 0.0078179
+    },
+    {
+      "model": "inkling-2-small:cloud",
+      "case": "no-dairy-one-pan",
+      "ok": true,
+      "failures": [],
+      "seconds": 13.1,
+      "mode": "invented",
+      "title": "One-Pan Lemon Garlic Chicken with Orzo and Spinach",
+      "tokens_in": 1307,
+      "tokens_out": 3568,
+      "calls": 3,
+      "cost": 0.0039601
+    },
+    {
+      "model": "inkling-2-small:cloud",
+      "case": "substitution",
+      "ok": true,
+      "failures": [],
+      "seconds": 2.2,
+      "mode": "",
+      "title": "",
+      "tokens_in": 857,
+      "tokens_out": 626,
+      "calls": 2,
+      "cost": 0.0008830999999999999
+    },
+    {
+      "model": "inkling-2-small:cloud",
+      "case": "thin-search",
+      "ok": true,
+      "failures": [],
+      "seconds": 17.1,
+      "mode": "found",
+      "title": "Pickled zebra melon with serrano ham",
+      "tokens_in": 2532,
+      "tokens_out": 4617,
+      "calls": 2,
+      "cost": 0.0053766000000000005
+    },
+    {
+      "model": "inkling-2-small:cloud",
+      "case": "leftovers",
+      "ok": true,
+      "failures": [],
+      "seconds": 10.0,
+      "mode": "found",
+      "title": "Easy egg-fried rice",
+      "tokens_in": 5250,
+      "tokens_out": 4263,
+      "calls": 2,
+      "cost": 0.005838
+    },
+    {
+      "model": "gpt-oss:20b-cloud",
+      "case": "slow-cooker-asian",
+      "ok": true,
+      "failures": [],
+      "seconds": 30.0,
+      "mode": "invented",
+      "title": "Slow Cooker Asian Chicken Thighs",
+      "tokens_in": 2707,
+      "tokens_out": 5583,
+      "calls": 5,
+      "cost": 0.0018643899999999998
+    },
+    {
+      "model": "gpt-oss:20b-cloud",
+      "case": "creami",
+      "ok": true,
+      "failures": [],
+      "seconds": 32.5,
+      "mode": "invented",
+      "title": "Chocolate Protein Ice Cream",
+      "tokens_in": 6769,
+      "tokens_out": 2210,
+      "calls": 6,
+      "cost": 0.00113683
+    },
+    {
+      "model": "gpt-oss:20b-cloud",
+      "case": "slushie",
+      "ok": true,
+      "failures": [],
+      "seconds": 18.5,
+      "mode": "invented",
+      "title": "Fruit Slushie",
+      "tokens_in": 1400,
+      "tokens_out": 1790,
+      "calls": 3,
+      "cost": 0.000635
+    },
+    {
+      "model": "gpt-oss:20b-cloud",
+      "case": "cornbread",
+      "ok": true,
+      "failures": [],
+      "seconds": 24.7,
+      "mode": "invented",
+      "title": "Savory Cornbread",
+      "tokens_in": 1270,
+      "tokens_out": 3047,
+      "calls": 3,
+      "cost": 0.001003
+    },
+    {
+      "model": "gpt-oss:20b-cloud",
+      "case": "pancakes",
+      "ok": true,
+      "failures": [],
+      "seconds": 62.7,
+      "mode": "found",
+      "title": "Simple, Fluffy Pancakes",
+      "tokens_in": 11549,
+      "tokens_out": 10961,
+      "calls": 5,
+      "cost": 0.00409673
+    },
+    {
+      "model": "gpt-oss:20b-cloud",
+      "case": "baked-orange-chicken",
+      "ok": true,
+      "failures": [],
+      "seconds": 18.6,
+      "mode": "invented",
+      "title": "Low\u2011Oil Oven\u2011Baked Orange Chicken",
+      "tokens_in": 1257,
+      "tokens_out": 2999,
+      "calls": 3,
+      "cost": 0.0009876899999999998
+    },
+    {
+      "model": "gpt-oss:20b-cloud",
+      "case": "no-dairy-one-pan",
+      "ok": true,
+      "failures": [],
+      "seconds": 48.0,
+      "mode": "invented",
+      "title": "One\u2011Pan Lemon Garlic Shrimp with Vegetables",
+      "tokens_in": 1692,
+      "tokens_out": 4260,
+      "calls": 4,
+      "cost": 0.00139644
+    },
+    {
+      "model": "gpt-oss:20b-cloud",
+      "case": "substitution",
+      "ok": true,
+      "failures": [],
+      "seconds": 2.4,
+      "mode": "",
+      "title": "",
+      "tokens_in": 854,
+      "tokens_out": 265,
+      "calls": 2,
+      "cost": 0.00013928
+    },
+    {
+      "model": "gpt-oss:20b-cloud",
+      "case": "thin-search",
+      "ok": true,
+      "failures": [],
+      "seconds": 17.0,
+      "mode": "invented",
+      "title": "Zebra Melon and Pickled Samphire Surprise",
+      "tokens_in": 1241,
+      "tokens_out": 2189,
+      "calls": 3,
+      "cost": 0.0007435699999999999
+    },
+    {
+      "model": "gpt-oss:20b-cloud",
+      "case": "leftovers",
+      "ok": true,
+      "failures": [],
+      "seconds": 56.4,
+      "mode": "found",
+      "title": "Easy Egg Fried Rice",
+      "tokens_in": 2139,
+      "tokens_out": 2975,
+      "calls": 2,
+      "cost": 0.0010422300000000001
+    },
+    {
+      "model": "gpt-oss:120b-cloud",
+      "case": "slow-cooker-asian",
+      "ok": true,
+      "failures": [],
+      "seconds": 8.3,
+      "mode": "found",
+      "title": "5 Ingredient Crockpot Asian Chicken Thighs",
+      "tokens_in": 2232,
+      "tokens_out": 1453,
+      "calls": 2,
+      "cost": 0.0012066
+    },
+    {
+      "model": "gpt-oss:120b-cloud",
+      "case": "creami",
+      "ok": false,
+      "failures": [
+        "'Salt' has no amount and no gap explaining it"
+      ],
+      "seconds": 32.8,
+      "mode": "invented",
+      "title": "Chocolate Protein Ice Cream (Ninja\u202fCreami)",
+      "tokens_in": 6778,
+      "tokens_out": 2231,
+      "calls": 6,
+      "cost": 0.0023553
+    },
+    {
+      "model": "gpt-oss:120b-cloud",
+      "case": "slushie",
+      "ok": true,
+      "failures": [],
+      "seconds": 14.0,
+      "mode": "invented",
+      "title": "Fruit Yogurt Slush",
+      "tokens_in": 1220,
+      "tokens_out": 2592,
+      "calls": 3,
+      "cost": 0.0017382
+    },
+    {
+      "model": "gpt-oss:120b-cloud",
+      "case": "cornbread",
+      "ok": true,
+      "failures": [],
+      "seconds": 16.3,
+      "mode": "invented",
+      "title": "Savory Cornbread",
+      "tokens_in": 1364,
+      "tokens_out": 2342,
+      "calls": 3,
+      "cost": 0.0016098
+    },
+    {
+      "model": "gpt-oss:120b-cloud",
+      "case": "pancakes",
+      "ok": true,
+      "failures": [],
+      "seconds": 7.3,
+      "mode": "found",
+      "title": "Good Old-Fashioned Pancakes",
+      "tokens_in": 6509,
+      "tokens_out": 1140,
+      "calls": 3,
+      "cost": 0.0016603499999999999
+    },
+    {
+      "model": "gpt-oss:120b-cloud",
+      "case": "baked-orange-chicken",
+      "ok": true,
+      "failures": [],
+      "seconds": 8.0,
+      "mode": "found",
+      "title": "Baked Orange Chicken Recipe",
+      "tokens_in": 2339,
+      "tokens_out": 2314,
+      "calls": 2,
+      "cost": 0.0017392499999999997
+    },
+    {
+      "model": "gpt-oss:120b-cloud",
+      "case": "no-dairy-one-pan",
+      "ok": false,
+      "failures": [
+        "'fresh parsley' has no amount and no gap explaining it"
+      ],
+      "seconds": 30.3,
+      "mode": "invented",
+      "title": "One\u2011Pan Garlic Lemon Chicken with Summer Veggies",
+      "tokens_in": 1235,
+      "tokens_out": 2235,
+      "calls": 3,
+      "cost": 0.00152625
+    },
+    {
+      "model": "gpt-oss:120b-cloud",
+      "case": "substitution",
+      "ok": true,
+      "failures": [],
+      "seconds": 1.8,
+      "mode": "",
+      "title": "",
+      "tokens_in": 854,
+      "tokens_out": 363,
+      "calls": 2,
+      "cost": 0.00034589999999999995
+    },
+    {
+      "model": "gpt-oss:120b-cloud",
+      "case": "thin-search",
+      "ok": true,
+      "failures": [],
+      "seconds": 9.4,
+      "mode": "found",
+      "title": "Homemade Simple Pickled Samphire",
+      "tokens_in": 3738,
+      "tokens_out": 2812,
+      "calls": 3,
+      "cost": 0.0022479
+    },
+    {
+      "model": "gpt-oss:120b-cloud",
+      "case": "leftovers",
+      "ok": false,
+      "failures": [
+        "'large egg' has no amount and no gap explaining it"
+      ],
+      "seconds": 28.5,
+      "mode": "found",
+      "title": "Easy Egg Fried Rice",
+      "tokens_in": 4424,
+      "tokens_out": 1818,
+      "calls": 2,
+      "cost": 0.0017544000000000001
+    },
+    {
+      "model": "nemotron-3-super:cloud",
+      "case": "slow-cooker-asian",
+      "ok": true,
+      "failures": [],
+      "seconds": 25.7,
+      "mode": "found",
+      "title": "Asian Slow Cooker Chicken Thighs",
+      "tokens_in": 4970,
+      "tokens_out": 5957,
+      "calls": 2,
+      "cost": 0.00364875
+    },
+    {
+      "model": "nemotron-3-super:cloud",
+      "case": "creami",
+      "ok": true,
+      "failures": [],
+      "seconds": 35.6,
+      "mode": "invented",
+      "title": "Chocolate Protein Ice Cream (Ninja Creami)",
+      "tokens_in": 7056,
+      "tokens_out": 2132,
+      "calls": 6,
+      "cost": 0.00138504
+    },
+    {
+      "model": "nemotron-3-super:cloud",
+      "case": "slushie",
+      "ok": false,
+      "failures": [
+        "no recipe card"
+      ],
+      "seconds": 12.5,
+      "mode": "",
+      "title": "",
+      "tokens_in": 369,
+      "tokens_out": 580,
+      "calls": 1,
+      "cost": 0.00035353500000000004
+    },
+    {
+      "model": "nemotron-3-super:cloud",
+      "case": "cornbread",
+      "ok": true,
+      "failures": [],
+      "seconds": 22.6,
+      "mode": "invented",
+      "title": "Savory Cornbread",
+      "tokens_in": 1194,
+      "tokens_out": 2353,
+      "calls": 3,
+      "cost": 0.00142971
+    },
+    {
+      "model": "nemotron-3-super:cloud",
+      "case": "pancakes",
+      "ok": true,
+      "failures": [],
+      "seconds": 18.8,
+      "mode": "invented",
+      "title": "Simple Fluffy Pancakes",
+      "tokens_in": 1158,
+      "tokens_out": 2949,
+      "calls": 3,
+      "cost": 0.0017867699999999998
+    },
+    {
+      "model": "nemotron-3-super:cloud",
+      "case": "baked-orange-chicken",
+      "ok": false,
+      "failures": [
+        "'salt' has no amount and no gap explaining it",
+        "'black pepper' has no amount and no gap explaining it"
+      ],
+      "seconds": 17.5,
+      "mode": "invented",
+      "title": "Baked Orange Chicken",
+      "tokens_in": 1262,
+      "tokens_out": 3033,
+      "calls": 3,
+      "cost": 0.00183873
+    },
+    {
+      "model": "nemotron-3-super:cloud",
+      "case": "no-dairy-one-pan",
+      "ok": true,
+      "failures": [],
+      "seconds": 22.3,
+      "mode": "invented",
+      "title": "One\u2011Pan Lemon\u2011Herb Chicken & Veggies",
+      "tokens_in": 1141,
+      "tokens_out": 3387,
+      "calls": 3,
+      "cost": 0.0020493149999999995
+    },
+    {
+      "model": "nemotron-3-super:cloud",
+      "case": "substitution",
+      "ok": true,
+      "failures": [],
+      "seconds": 3.7,
+      "mode": "",
+      "title": "",
+      "tokens_in": 785,
+      "tokens_out": 581,
+      "calls": 2,
+      "cost": 0.00036037499999999996
+    },
+    {
+      "model": "nemotron-3-super:cloud",
+      "case": "thin-search",
+      "ok": false,
+      "failures": [
+        "'salt' has no amount and no gap explaining it",
+        "'black pepper' has no amount and no gap explaining it"
+      ],
+      "seconds": 17.2,
+      "mode": "invented",
+      "title": "Zebra Melon and Pickled Samphire Surprise Salad",
+      "tokens_in": 1143,
+      "tokens_out": 2949,
+      "calls": 3,
+      "cost": 0.0017865449999999998
+    },
+    {
+      "model": "nemotron-3-super:cloud",
+      "case": "leftovers",
+      "ok": true,
+      "failures": [],
+      "seconds": 40.0,
+      "mode": "found",
+      "title": "Egg-fried rice recipe | Good Food",
+      "tokens_in": 4665,
+      "tokens_out": 3122,
+      "calls": 2,
+      "cost": 0.0019431749999999997
+    },
+    {
+      "model": "gemma4:31b-cloud",
+      "case": "slow-cooker-asian",
+      "ok": true,
+      "failures": [],
+      "seconds": 11.5,
+      "mode": "found",
+      "title": "Slow Cooker Asian Chicken Thighs",
+      "tokens_in": 2192,
+      "tokens_out": 795,
+      "calls": 2,
+      "cost": 0.0006248800000000001
+    },
+    {
+      "model": "gemma4:31b-cloud",
+      "case": "creami",
+      "ok": true,
+      "failures": [],
+      "seconds": 29.1,
+      "mode": "invented",
+      "title": "Chocolate Protein Creami",
+      "tokens_in": 6747,
+      "tokens_out": 639,
+      "calls": 6,
+      "cost": 0.0012001800000000001
+    },
+    {
+      "model": "gemma4:31b-cloud",
+      "case": "slushie",
+      "ok": true,
+      "failures": [],
+      "seconds": 9.2,
+      "mode": "invented",
+      "title": "Creamy Frozen Lemonade Slush",
+      "tokens_in": 1203,
+      "tokens_out": 533,
+      "calls": 3,
+      "cost": 0.00038162
+    },
+    {
+      "model": "gemma4:31b-cloud",
+      "case": "cornbread",
+      "ok": true,
+      "failures": [],
+      "seconds": 4.6,
+      "mode": "found",
+      "title": "Savory Cornbread",
+      "tokens_in": 4121,
+      "tokens_out": 1141,
+      "calls": 2,
+      "cost": 0.0010333400000000002
+    },
+    {
+      "model": "gemma4:31b-cloud",
+      "case": "pancakes",
+      "ok": true,
+      "failures": [],
+      "seconds": 7.4,
+      "mode": "found",
+      "title": "Pancakes For Two (Small Batch Recipe)",
+      "tokens_in": 3118,
+      "tokens_out": 470,
+      "calls": 2,
+      "cost": 0.0006245199999999999
+    },
+    {
+      "model": "gemma4:31b-cloud",
+      "case": "baked-orange-chicken",
+      "ok": true,
+      "failures": [],
+      "seconds": 9.8,
+      "mode": "invented",
+      "title": "Lightly Seared Orange Chicken",
+      "tokens_in": 2575,
+      "tokens_out": 898,
+      "calls": 4,
+      "cost": 0.0007197000000000001
+    },
+    {
+      "model": "gemma4:31b-cloud",
+      "case": "no-dairy-one-pan",
+      "ok": true,
+      "failures": [],
+      "seconds": 28.5,
+      "mode": "invented",
+      "title": "One-Pan Garlic and Olive Oil Pasta with Vegetables",
+      "tokens_in": 1208,
+      "tokens_out": 644,
+      "calls": 3,
+      "cost": 0.00042672
+    },
+    {
+      "model": "gemma4:31b-cloud",
+      "case": "substitution",
+      "ok": true,
+      "failures": [],
+      "seconds": 1.2,
+      "mode": "",
+      "title": "",
+      "tokens_in": 794,
+      "tokens_out": 73,
+      "calls": 2,
+      "cost": 0.00014036000000000002
+    },
+    {
+      "model": "gemma4:31b-cloud",
+      "case": "thin-search",
+      "ok": false,
+      "failures": [
+        "found recipe with no source_url"
+      ],
+      "seconds": 4.8,
+      "mode": "found",
+      "title": "Zebra Melon and Pickled Samphire Surprise",
+      "tokens_in": 3654,
+      "tokens_out": 1593,
+      "calls": 3,
+      "cost": 0.0011487600000000002
+    },
+    {
+      "model": "gemma4:31b-cloud",
+      "case": "leftovers",
+      "ok": true,
+      "failures": [],
+      "seconds": 7.4,
+      "mode": "invented",
+      "title": "Simple Egg Fried Rice",
+      "tokens_in": 8751,
+      "tokens_out": 601,
+      "calls": 6,
+      "cost": 0.0014655400000000002
+    },
+    {
+      "model": "deepseek-v4-pro:cloud",
+      "case": "slow-cooker-asian",
+      "ok": true,
+      "failures": [],
+      "seconds": 32.6,
+      "mode": "found",
+      "title": "Asian Slow Cooker Chicken Thighs (Glossy Soy-Ginger Sauce)",
+      "tokens_in": 5603,
+      "tokens_out": 5838,
+      "calls": 3,
+      "cost": 0.03051444
+    },
+    {
+      "model": "deepseek-v4-pro:cloud",
+      "case": "creami",
+      "ok": true,
+      "failures": [],
+      "seconds": 16.1,
+      "mode": "found",
+      "title": "Chocolate Protein Ice Cream",
+      "tokens_in": 2827,
+      "tokens_out": 2257,
+      "calls": 2,
+      "cost": 0.012669360000000001
+    },
+    {
+      "model": "deepseek-v4-pro:cloud",
+      "case": "slushie",
+      "ok": true,
+      "failures": [],
+      "seconds": 19.4,
+      "mode": "invented",
+      "title": "Orange Cream Slushy",
+      "tokens_in": 1114,
+      "tokens_out": 2619,
+      "calls": 3,
+      "cost": 0.01184172
+    },
+    {
+      "model": "deepseek-v4-pro:cloud",
+      "case": "cornbread",
+      "ok": true,
+      "failures": [],
+      "seconds": 20.9,
+      "mode": "found",
+      "title": "Savory Cornbread",
+      "tokens_in": 4524,
+      "tokens_out": 3595,
+      "calls": 2,
+      "cost": 0.02020788
+    },
+    {
+      "model": "deepseek-v4-pro:cloud",
+      "case": "pancakes",
+      "ok": true,
+      "failures": [],
+      "seconds": 19.6,
+      "mode": "found",
+      "title": "Easy Basic Pancakes",
+      "tokens_in": 3741,
+      "tokens_out": 3318,
+      "calls": 2,
+      "cost": 0.0180774
+    },
+    {
+      "model": "deepseek-v4-pro:cloud",
+      "case": "baked-orange-chicken",
+      "ok": true,
+      "failures": [],
+      "seconds": 34.7,
+      "mode": "invented",
+      "title": "Light Wok-Seared Orange Chicken (Not Deep-Fried)",
+      "tokens_in": 1180,
+      "tokens_out": 5378,
+      "calls": 3,
+      "cost": 0.02285448
+    },
+    {
+      "model": "deepseek-v4-pro:cloud",
+      "case": "no-dairy-one-pan",
+      "ok": true,
+      "failures": [],
+      "seconds": 47.1,
+      "mode": "invented",
+      "title": "One-Pan Lemon Garlic Chicken with Potatoes and Green Beans",
+      "tokens_in": 1257,
+      "tokens_out": 3826,
+      "calls": 3,
+      "cost": 0.0168102
+    },
+    {
+      "model": "deepseek-v4-pro:cloud",
+      "case": "substitution",
+      "ok": true,
+      "failures": [],
+      "seconds": 3.2,
+      "mode": "",
+      "title": "",
+      "tokens_in": 743,
+      "tokens_out": 321,
+      "calls": 2,
+      "cost": 0.00225192
+    },
+    {
+      "model": "deepseek-v4-pro:cloud",
+      "case": "thin-search",
+      "ok": true,
+      "failures": [],
+      "seconds": 21.9,
+      "mode": "invented",
+      "title": "Zebra Melon and Pickled Samphire Surprise",
+      "tokens_in": 1091,
+      "tokens_out": 3550,
+      "calls": 3,
+      "cost": 0.01549812
+    },
+    {
+      "model": "deepseek-v4-pro:cloud",
+      "case": "leftovers",
+      "ok": true,
+      "failures": [],
+      "seconds": 21.9,
+      "mode": "invented",
+      "title": "Soy Sauce Egg Rice Bowl",
+      "tokens_in": 1249,
+      "tokens_out": 3183,
+      "calls": 3,
+      "cost": 0.014253360000000001
+    },
+    {
+      "model": "nemotron-3-ultra:cloud",
+      "case": "slow-cooker-asian",
+      "ok": true,
+      "failures": [],
+      "seconds": 23.4,
+      "mode": "invented",
+      "title": "Slow Cooker Asian-Style Braised Chicken Thighs",
+      "tokens_in": 7135,
+      "tokens_out": 2505,
+      "calls": 6,
+      "cost": 0.0082285
+    },
+    {
+      "model": "nemotron-3-ultra:cloud",
+      "case": "creami",
+      "ok": true,
+      "failures": [],
+      "seconds": 40.7,
+      "mode": "invented",
+      "title": "Chocolate Protein Ice Cream (Ninja Creami)",
+      "tokens_in": 7027,
+      "tokens_out": 2034,
+      "calls": 6,
+      "cost": 0.0068046999999999995
+    },
+    {
+      "model": "nemotron-3-ultra:cloud",
+      "case": "slushie",
+      "ok": true,
+      "failures": [],
+      "seconds": 23.9,
+      "mode": "invented",
+      "title": "Ninja Slushi Master Fruit Slushie (with Variations)",
+      "tokens_in": 1189,
+      "tokens_out": 1715,
+      "calls": 3,
+      "cost": 0.005263899999999999
+    },
+    {
+      "model": "nemotron-3-ultra:cloud",
+      "case": "cornbread",
+      "ok": false,
+      "failures": [
+        "'freshly ground black pepper' has no amount and no gap explaining it"
+      ],
+      "seconds": 13.3,
+      "mode": "found",
+      "title": "Old-Fashioned Southern Cornbread (No Sugar)",
+      "tokens_in": 5429,
+      "tokens_out": 1472,
+      "calls": 2,
+      "cost": 0.0049589
+    },
+    {
+      "model": "nemotron-3-ultra:cloud",
+      "case": "pancakes",
+      "ok": false,
+      "failures": [
+        "'Assorted toppings' has no amount and no gap explaining it"
+      ],
+      "seconds": 24.4,
+      "mode": "found",
+      "title": "Easy Basic Pancakes (for two)",
+      "tokens_in": 3936,
+      "tokens_out": 2745,
+      "calls": 2,
+      "cost": 0.0086286
+    },
+    {
+      "model": "nemotron-3-ultra:cloud",
+      "case": "baked-orange-chicken",
+      "ok": true,
+      "failures": [],
+      "seconds": 31.8,
+      "mode": "invented",
+      "title": "Light Orange Chicken (Oven or Wok)",
+      "tokens_in": 1245,
+      "tokens_out": 2478,
+      "calls": 3,
+      "cost": 0.0075585
+    },
+    {
+      "model": "nemotron-3-ultra:cloud",
+      "case": "no-dairy-one-pan",
+      "ok": true,
+      "failures": [],
+      "seconds": 19.7,
+      "mode": "invented",
+      "title": "One-Pan Lemon Garlic Chicken with Broccoli & Peppers",
+      "tokens_in": 1141,
+      "tokens_out": 1971,
+      "calls": 3,
+      "cost": 0.0060271000000000005
+    },
+    {
+      "model": "nemotron-3-ultra:cloud",
+      "case": "substitution",
+      "ok": true,
+      "failures": [],
+      "seconds": 6.9,
+      "mode": "",
+      "title": "",
+      "tokens_in": 785,
+      "tokens_out": 466,
+      "calls": 2,
+      "cost": 0.0014765
+    },
+    {
+      "model": "nemotron-3-ultra:cloud",
+      "case": "thin-search",
+      "ok": true,
+      "failures": [],
+      "seconds": 25.5,
+      "mode": "invented",
+      "title": "Zebra Melon & Pickled Samphire Surprise",
+      "tokens_in": 1144,
+      "tokens_out": 1803,
+      "calls": 3,
+      "cost": 0.0055233999999999995
+    },
+    {
+      "model": "nemotron-3-ultra:cloud",
+      "case": "leftovers",
+      "ok": false,
+      "failures": [
+        "'long grain rice' has no amount and no gap explaining it"
+      ],
+      "seconds": 43.9,
+      "mode": "found",
+      "title": "Easy Egg Fried Rice (2 eggs, soy sauce only)",
+      "tokens_in": 4662,
+      "tokens_out": 2763,
+      "calls": 2,
+      "cost": 0.008755200000000001
+    },
+    {
+      "model": "glm-5.3-flash:cloud",
+      "case": "slow-cooker-asian",
+      "ok": true,
+      "failures": [],
+      "seconds": 27.9,
+      "mode": "invented",
+      "title": "Slow-Cooker Honey-Soy Ginger Chicken Thighs",
+      "tokens_in": 1131,
+      "tokens_out": 6050,
+      "calls": 3,
+      "cost": 0.0031946500000000003
+    },
+    {
+      "model": "glm-5.3-flash:cloud",
+      "case": "creami",
+      "ok": true,
+      "failures": [],
+      "seconds": 16.8,
+      "mode": "invented",
+      "title": "Chocolate Protein Ice Cream (Ninja Creami)",
+      "tokens_in": 1151,
+      "tokens_out": 3046,
+      "calls": 3,
+      "cost": 0.0016956500000000002
+    },
+    {
+      "model": "glm-5.3-flash:cloud",
+      "case": "slushie",
+      "ok": false,
+      "failures": [
+        "'cold water' has no amount and no gap explaining it"
+      ],
+      "seconds": 24.4,
+      "mode": "found",
+      "title": "Tart Cherry Lemonade Slush",
+      "tokens_in": 8455,
+      "tokens_out": 4929,
+      "calls": 5,
+      "cost": 0.00373275
+    },
+    {
+      "model": "glm-5.3-flash:cloud",
+      "case": "cornbread",
+      "ok": true,
+      "failures": [],
+      "seconds": 24.1,
+      "mode": "found",
+      "title": "Old-Fashioned Southern Cornbread (No Sugar)",
+      "tokens_in": 1887,
+      "tokens_out": 3863,
+      "calls": 3,
+      "cost": 0.00221455
+    },
+    {
+      "model": "glm-5.3-flash:cloud",
+      "case": "pancakes",
+      "ok": true,
+      "failures": [],
+      "seconds": 50.6,
+      "mode": "found",
+      "title": "Easy Basic Pancakes (scaled for two)",
+      "tokens_in": 6124,
+      "tokens_out": 4541,
+      "calls": 3,
+      "cost": 0.0031891
+    },
+    {
+      "model": "glm-5.3-flash:cloud",
+      "case": "baked-orange-chicken",
+      "ok": false,
+      "failures": [
+        "'white rice' has no amount and no gap explaining it",
+        "'white sesame seeds' has no amount and no gap explaining it"
+      ],
+      "seconds": 29.8,
+      "mode": "found",
+      "title": "Chinese Orange Chicken",
+      "tokens_in": 5242,
+      "tokens_out": 8306,
+      "calls": 2,
+      "cost": 0.0049393
+    },
+    {
+      "model": "glm-5.3-flash:cloud",
+      "case": "no-dairy-one-pan",
+      "ok": true,
+      "failures": [],
+      "seconds": 18.4,
+      "mode": "invented",
+      "title": "One-Pan Lemon Herb Chicken with Orzo and Tomatoes",
+      "tokens_in": 1063,
+      "tokens_out": 3732,
+      "calls": 3,
+      "cost": 0.0020254500000000003
+    },
+    {
+      "model": "glm-5.3-flash:cloud",
+      "case": "substitution",
+      "ok": true,
+      "failures": [],
+      "seconds": 2.8,
+      "mode": "",
+      "title": "",
+      "tokens_in": 743,
+      "tokens_out": 592,
+      "calls": 2,
+      "cost": 0.00040745
+    },
+    {
+      "model": "glm-5.3-flash:cloud",
+      "case": "thin-search",
+      "ok": true,
+      "failures": [],
+      "seconds": 18.2,
+      "mode": "invented",
+      "title": "Zebra Melon and Pickled Samphire Surprise",
+      "tokens_in": 1058,
+      "tokens_out": 4050,
+      "calls": 3,
+      "cost": 0.0021837
+    },
+    {
+      "model": "glm-5.3-flash:cloud",
+      "case": "leftovers",
+      "ok": true,
+      "failures": [],
+      "seconds": 14.7,
+      "mode": "found",
+      "title": "Easy Egg Fried Rice",
+      "tokens_in": 2033,
+      "tokens_out": 2976,
+      "calls": 2,
+      "cost": 0.00179295
+    },
+    {
+      "model": "deepseek-v4.1-flash:cloud",
+      "case": "slow-cooker-asian",
+      "ok": true,
+      "failures": [],
+      "seconds": 25.8,
+      "mode": "invented",
+      "title": "Slow-Cooker Soy-Ginger Chicken Thighs",
+      "tokens_in": 1262,
+      "tokens_out": 3871,
+      "calls": 3,
+      "cost": 0.0050238
+    },
+    {
+      "model": "deepseek-v4.1-flash:cloud",
+      "case": "creami",
+      "ok": true,
+      "failures": [],
+      "seconds": 23.3,
+      "mode": "invented",
+      "title": "Chocolate Protein Ice Cream (Ninja Creami)",
+      "tokens_in": 2266,
+      "tokens_out": 2845,
+      "calls": 4,
+      "cost": 0.0040938
+    },
+    {
+      "model": "deepseek-v4.1-flash:cloud",
+      "case": "slushie",
+      "ok": false,
+      "failures": [
+        "no recipe card",
+        "turn said: no recipe this time - try naming a dish or an appliance",
+        "reply does not mention any of ('slushi',)"
+      ],
+      "seconds": 95.8,
+      "mode": "",
+      "title": "",
+      "tokens_in": 4471,
+      "tokens_out": 620,
+      "calls": 2,
+      "cost": 0.0020853
+    },
+    {
+      "model": "deepseek-v4.1-flash:cloud",
+      "case": "cornbread",
+      "ok": false,
+      "failures": [
+        "no recipe card"
+      ],
+      "seconds": 22.9,
+      "mode": "",
+      "title": "",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "calls": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "deepseek-v4.1-flash:cloud",
+      "case": "pancakes",
+      "ok": false,
+      "failures": [
+        "no recipe card"
+      ],
+      "seconds": 0.1,
+      "mode": "",
+      "title": "",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "calls": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "deepseek-v4.1-flash:cloud",
+      "case": "baked-orange-chicken",
+      "ok": false,
+      "failures": [
+        "no recipe card"
+      ],
+      "seconds": 0.0,
+      "mode": "",
+      "title": "",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "calls": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "deepseek-v4.1-flash:cloud",
+      "case": "no-dairy-one-pan",
+      "ok": false,
+      "failures": [
+        "no recipe card"
+      ],
+      "seconds": 0.0,
+      "mode": "",
+      "title": "",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "calls": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "deepseek-v4.1-flash:cloud",
+      "case": "substitution",
+      "ok": false,
+      "failures": [
+        "reply does not mention any of ('yogurt', 'yoghurt')"
+      ],
+      "seconds": 0.0,
+      "mode": "",
+      "title": "",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "calls": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "deepseek-v4.1-flash:cloud",
+      "case": "thin-search",
+      "ok": true,
+      "failures": [],
+      "seconds": 27.0,
+      "mode": "found",
+      "title": "Pickled melon with serrano ham",
+      "tokens_in": 3755,
+      "tokens_out": 5536,
+      "calls": 3,
+      "cost": 0.0077697
+    },
+    {
+      "model": "deepseek-v4.1-flash:cloud",
+      "case": "leftovers",
+      "ok": true,
+      "failures": [],
+      "seconds": 18.5,
+      "mode": "found",
+      "title": "Easy Egg Fried Rice",
+      "tokens_in": 1809,
+      "tokens_out": 2446,
+      "calls": 3,
+      "cost": 0.0034778999999999995
+    },
+    {
+      "model": "mimo-v2.6-pro:cloud",
+      "case": "slow-cooker-asian",
+      "ok": false,
+      "failures": [
+        "'cooked rice' has no amount and no gap explaining it"
+      ],
+      "seconds": 32.2,
+      "mode": "invented",
+      "title": "Slow-Cooker Soy-Ginger-Honey Chicken Thighs",
+      "tokens_in": 1621,
+      "tokens_out": 3545,
+      "calls": 4,
+      "cost": 0.003789285
+    },
+    {
+      "model": "mimo-v2.6-pro:cloud",
+      "case": "creami",
+      "ok": true,
+      "failures": [],
+      "seconds": 7.5,
+      "mode": "found",
+      "title": "Chocolate Protein Ice Cream (Ninja Creami, Lite Program)",
+      "tokens_in": 3345,
+      "tokens_out": 1228,
+      "calls": 2,
+      "cost": 0.002523435
+    },
+    {
+      "model": "mimo-v2.6-pro:cloud",
+      "case": "slushie",
+      "ok": true,
+      "failures": [],
+      "seconds": 18.9,
+      "mode": "invented",
+      "title": "Fridge-Door Frozen Lemonade Slush",
+      "tokens_in": 1091,
+      "tokens_out": 1659,
+      "calls": 3,
+      "cost": 0.001917915
+    },
+    {
+      "model": "mimo-v2.6-pro:cloud",
+      "case": "cornbread",
+      "ok": false,
+      "failures": [
+        "no recipe card",
+        "turn said: no recipe this time - try naming a dish or an appliance"
+      ],
+      "seconds": 30.8,
+      "mode": "",
+      "title": "",
+      "tokens_in": 1937,
+      "tokens_out": 4481,
+      "calls": 5,
+      "cost": 0.004741064999999999
+    },
+    {
+      "model": "mimo-v2.6-pro:cloud",
+      "case": "pancakes",
+      "ok": true,
+      "failures": [],
+      "seconds": 15.2,
+      "mode": "found",
+      "title": "Simple, Fluffy Pancakes (half batch for two)",
+      "tokens_in": 3004,
+      "tokens_out": 2390,
+      "calls": 2,
+      "cost": 0.00338604
+    },
+    {
+      "model": "mimo-v2.6-pro:cloud",
+      "case": "baked-orange-chicken",
+      "ok": true,
+      "failures": [],
+      "seconds": 14.4,
+      "mode": "found",
+      "title": "Orange Chicken (Skillet, Minimal Oil)",
+      "tokens_in": 5284,
+      "tokens_out": 1995,
+      "calls": 2,
+      "cost": 0.00403419
+    },
+    {
+      "model": "mimo-v2.6-pro:cloud",
+      "case": "no-dairy-one-pan",
+      "ok": true,
+      "failures": [],
+      "seconds": 12.5,
+      "mode": "invented",
+      "title": "Garlic Shrimp with Cherry Tomatoes, White Beans & Spinach",
+      "tokens_in": 899,
+      "tokens_out": 1648,
+      "calls": 3,
+      "cost": 0.001824825
+    },
+    {
+      "model": "mimo-v2.6-pro:cloud",
+      "case": "substitution",
+      "ok": true,
+      "failures": [],
+      "seconds": 2.1,
+      "mode": "",
+      "title": "",
+      "tokens_in": 743,
+      "tokens_out": 160,
+      "calls": 2,
+      "cost": 0.000462405
+    },
+    {
+      "model": "mimo-v2.6-pro:cloud",
+      "case": "thin-search",
+      "ok": true,
+      "failures": [],
+      "seconds": 42.8,
+      "mode": "found",
+      "title": "Homemade Simple Pickled Samphire",
+      "tokens_in": 8958,
+      "tokens_out": 9575,
+      "calls": 5,
+      "cost": 0.01222698
+    },
+    {
+      "model": "mimo-v2.6-pro:cloud",
+      "case": "leftovers",
+      "ok": true,
+      "failures": [],
+      "seconds": 15.7,
+      "mode": "invented",
+      "title": "Simple Egg Fried Rice",
+      "tokens_in": 1241,
+      "tokens_out": 1049,
+      "calls": 3,
+      "cost": 0.0014524650000000002
+    },
+    {
+      "model": "mimo-v2.6-flash:cloud",
+      "case": "slow-cooker-asian",
+      "ok": true,
+      "failures": [],
+      "seconds": 43.7,
+      "mode": "found",
+      "title": "Slow Cooker Asian Chicken Thighs",
+      "tokens_in": 8891,
+      "tokens_out": 4852,
+      "calls": 4,
+      "cost": 0.0026033000000000002
+    },
+    {
+      "model": "mimo-v2.6-flash:cloud",
+      "case": "creami",
+      "ok": false,
+      "failures": [
+        "no recipe card",
+        "turn said: no recipe this time - try naming a dish or an appliance",
+        "reply does not mention any of ('creami',)"
+      ],
+      "seconds": 33.3,
+      "mode": "",
+      "title": "",
+      "tokens_in": 5039,
+      "tokens_out": 3316,
+      "calls": 7,
+      "cost": 0.00163394
+    },
+    {
+      "model": "mimo-v2.6-flash:cloud",
+      "case": "slushie",
+      "ok": false,
+      "failures": [
+        "no recipe card",
+        "turn said: no recipe this time - try naming a dish or an appliance",
+        "reply does not mention any of ('slushi',)"
+      ],
+      "seconds": 58.8,
+      "mode": "",
+      "title": "",
+      "tokens_in": 4389,
+      "tokens_out": 5164,
+      "calls": 6,
+      "cost": 0.00206038
+    },
+    {
+      "model": "mimo-v2.6-flash:cloud",
+      "case": "cornbread",
+      "ok": true,
+      "failures": [],
+      "seconds": 65.5,
+      "mode": "found",
+      "title": "Savory Cornbread",
+      "tokens_in": 4083,
+      "tokens_out": 1375,
+      "calls": 2,
+      "cost": 0.0009566200000000001
+    },
+    {
+      "model": "mimo-v2.6-flash:cloud",
+      "case": "pancakes",
+      "ok": false,
+      "failures": [
+        "no recipe card"
+      ],
+      "seconds": 60.0,
+      "mode": "",
+      "title": "",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "calls": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "mimo-v2.6-flash:cloud",
+      "case": "baked-orange-chicken",
+      "ok": false,
+      "failures": [
+        "no recipe card"
+      ],
+      "seconds": 60.0,
+      "mode": "",
+      "title": "",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "calls": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "mimo-v2.6-flash:cloud",
+      "case": "no-dairy-one-pan",
+      "ok": false,
+      "failures": [
+        "no recipe card"
+      ],
+      "seconds": 60.0,
+      "mode": "",
+      "title": "",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "calls": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "mimo-v2.6-flash:cloud",
+      "case": "substitution",
+      "ok": false,
+      "failures": [
+        "reply does not mention any of ('yogurt', 'yoghurt')"
+      ],
+      "seconds": 60.0,
+      "mode": "",
+      "title": "",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "calls": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "mimo-v2.6-flash:cloud",
+      "case": "thin-search",
+      "ok": false,
+      "failures": [
+        "no recipe card"
+      ],
+      "seconds": 60.0,
+      "mode": "",
+      "title": "",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "calls": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "mimo-v2.6-flash:cloud",
+      "case": "leftovers",
+      "ok": false,
+      "failures": [
+        "no recipe card"
+      ],
+      "seconds": 16.1,
+      "mode": "",
+      "title": "",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "calls": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "mistral-large-4:cloud",
+      "case": "slow-cooker-asian",
+      "ok": false,
+      "failures": [
+        "no recipe card"
+      ],
+      "seconds": 0.0,
+      "mode": "",
+      "title": "",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "calls": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "mistral-large-4:cloud",
+      "case": "creami",
+      "ok": false,
+      "failures": [
+        "no recipe card",
+        "reply does not mention any of ('creami',)"
+      ],
+      "seconds": 0.0,
+      "mode": "",
+      "title": "",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "calls": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "mistral-large-4:cloud",
+      "case": "slushie",
+      "ok": false,
+      "failures": [
+        "no recipe card",
+        "reply does not mention any of ('slushi',)"
+      ],
+      "seconds": 0.0,
+      "mode": "",
+      "title": "",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "calls": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "mistral-large-4:cloud",
+      "case": "cornbread",
+      "ok": false,
+      "failures": [
+        "no recipe card"
+      ],
+      "seconds": 0.0,
+      "mode": "",
+      "title": "",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "calls": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "mistral-large-4:cloud",
+      "case": "pancakes",
+      "ok": true,
+      "failures": [],
+      "seconds": 104.8,
+      "mode": "found",
+      "title": "Simple, Fluffy Pancakes",
+      "tokens_in": 397,
+      "tokens_out": 1380,
+      "calls": 1,
+      "cost": 0.0031759
+    },
+    {
+      "model": "mistral-large-4:cloud",
+      "case": "baked-orange-chicken",
+      "ok": true,
+      "failures": [],
+      "seconds": 76.3,
+      "mode": "invented",
+      "title": "Oven-Baked Orange Chicken (Not Deep Fried)",
+      "tokens_in": 1186,
+      "tokens_out": 5961,
+      "calls": 3,
+      "cost": 0.0133483
+    },
+    {
+      "model": "mistral-large-4:cloud",
+      "case": "no-dairy-one-pan",
+      "ok": true,
+      "failures": [],
+      "seconds": 71.6,
+      "mode": "invented",
+      "title": "One-Pan Tomato Spinach Pasta (Dairy-Free)",
+      "tokens_in": 1098,
+      "tokens_out": 5998,
+      "calls": 3,
+      "cost": 0.013364400000000002
+    },
+    {
+      "model": "mistral-large-4:cloud",
+      "case": "substitution",
+      "ok": true,
+      "failures": [],
+      "seconds": 17.0,
+      "mode": "",
+      "title": "",
+      "tokens_in": 760,
+      "tokens_out": 2175,
+      "calls": 2,
+      "cost": 0.0050995
+    },
+    {
+      "model": "mistral-large-4:cloud",
+      "case": "thin-search",
+      "ok": false,
+      "failures": [
+        "no recipe card",
+        "turn said: no recipe this time - try naming a dish or an appliance"
+      ],
+      "seconds": 106.9,
+      "mode": "",
+      "title": "",
+      "tokens_in": 702,
+      "tokens_out": 3519,
+      "calls": 2,
+      "cost": 0.0078813
+    },
+    {
+      "model": "mistral-large-4:cloud",
+      "case": "leftovers",
+      "ok": false,
+      "failures": [
+        "no recipe card",
+        "turn said: no recipe this time - try naming a dish or an appliance"
+      ],
+      "seconds": 109.6,
+      "mode": "",
+      "title": "",
+      "tokens_in": 820,
+      "tokens_out": 3098,
+      "calls": 2,
+      "cost": 0.0070798
+    },
+    {
+      "model": "muse-spark-open:cloud",
+      "case": "slow-cooker-asian",
+      "ok": true,
+      "failures": [],
+      "seconds": 122.0,
+      "mode": "invented",
+      "title": "Slow Cooker Asian Soy-Ginger Chicken Thighs",
+      "tokens_in": 1642,
+      "tokens_out": 5434,
+      "calls": 3,
+      "cost": 0.025147
+    },
+    {
+      "model": "muse-spark-open:cloud",
+      "case": "creami",
+      "ok": true,
+      "failures": [],
+      "seconds": 102.7,
+      "mode": "found",
+      "title": "Chocolate Protein Ice Cream",
+      "tokens_in": 2948,
+      "tokens_out": 6477,
+      "calls": 2,
+      "cost": 0.03121225
+    },
+    {
+      "model": "muse-spark-open:cloud",
+      "case": "slushie",
+      "ok": true,
+      "failures": [],
+      "seconds": 120.5,
+      "mode": "invented",
+      "title": "Creamy Strawberry Milk Slush for Ninja Slushi",
+      "tokens_in": 4066,
+      "tokens_out": 3679,
+      "calls": 4,
+      "cost": 0.02071825
+    },
+    {
+      "model": "muse-spark-open:cloud",
+      "case": "cornbread",
+      "ok": false,
+      "failures": [
+        "no recipe card",
+        "turn said: no recipe this time - try naming a dish or an appliance"
+      ],
+      "seconds": 98.8,
+      "mode": "",
+      "title": "",
+      "tokens_in": 2720,
+      "tokens_out": 2995,
+      "calls": 3,
+      "cost": 0.01612875
+    },
+    {
+      "model": "muse-spark-open:cloud",
+      "case": "pancakes",
+      "ok": true,
+      "failures": [],
+      "seconds": 32.5,
+      "mode": "invented",
+      "title": "Simple Pancakes for Two",
+      "tokens_in": 4523,
+      "tokens_out": 4425,
+      "calls": 4,
+      "cost": 0.02446
+    },
+    {
+      "model": "muse-spark-open:cloud",
+      "case": "baked-orange-chicken",
+      "ok": true,
+      "failures": [],
+      "seconds": 38.3,
+      "mode": "invented",
+      "title": "Oven-Baked Orange Chicken with Wok Sauce",
+      "tokens_in": 1518,
+      "tokens_out": 5728,
+      "calls": 3,
+      "cost": 0.0262415
+    },
+    {
+      "model": "muse-spark-open:cloud",
+      "case": "no-dairy-one-pan",
+      "ok": true,
+      "failures": [],
+      "seconds": 57.5,
+      "mode": "invented",
+      "title": "One-Pan Lemon Garlic Chicken and Vegetable Skillet",
+      "tokens_in": 1458,
+      "tokens_out": 6641,
+      "calls": 3,
+      "cost": 0.03004675
+    },
+    {
+      "model": "muse-spark-open:cloud",
+      "case": "substitution",
+      "ok": true,
+      "failures": [],
+      "seconds": 6.0,
+      "mode": "",
+      "title": "",
+      "tokens_in": 1003,
+      "tokens_out": 1355,
+      "calls": 2,
+      "cost": 0.0070125
+    },
+    {
+      "model": "muse-spark-open:cloud",
+      "case": "thin-search",
+      "ok": false,
+      "failures": [
+        "no recipe card",
+        "turn said: no recipe this time - try naming a dish or an appliance"
+      ],
+      "seconds": 96.7,
+      "mode": "",
+      "title": "",
+      "tokens_in": 933,
+      "tokens_out": 2737,
+      "calls": 2,
+      "cost": 0.0127985
+    },
+    {
+      "model": "muse-spark-open:cloud",
+      "case": "leftovers",
+      "ok": true,
+      "failures": [],
+      "seconds": 27.2,
+      "mode": "invented",
+      "title": "Simple Soy Egg Fried Rice",
+      "tokens_in": 1584,
+      "tokens_out": 5386,
+      "calls": 3,
+      "cost": 0.0248705
+    },
+    {
+      "model": "beam:cloud",
+      "case": "slow-cooker-asian",
+      "ok": true,
+      "failures": [],
+      "seconds": 103.6,
+      "mode": "found",
+      "title": "Sweet and Savory Honey Garlic Chicken Thighs",
+      "tokens_in": 3282,
+      "tokens_out": 3045,
+      "calls": 2,
+      "cost": 0.00162825
+    },
+    {
+      "model": "beam:cloud",
+      "case": "creami",
+      "ok": false,
+      "failures": [
+        "no recipe card",
+        "reply does not mention any of ('creami',)"
+      ],
+      "seconds": 95.5,
+      "mode": "",
+      "title": "",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "calls": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "beam:cloud",
+      "case": "slushie",
+      "ok": false,
+      "failures": [
+        "no recipe card",
+        "reply does not mention any of ('slushi',)"
+      ],
+      "seconds": 60.0,
+      "mode": "",
+      "title": "",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "calls": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "beam:cloud",
+      "case": "cornbread",
+      "ok": false,
+      "failures": [
+        "no recipe card"
+      ],
+      "seconds": 60.0,
+      "mode": "",
+      "title": "",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "calls": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "beam:cloud",
+      "case": "pancakes",
+      "ok": false,
+      "failures": [
+        "no recipe card"
+      ],
+      "seconds": 60.0,
+      "mode": "",
+      "title": "",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "calls": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "beam:cloud",
+      "case": "baked-orange-chicken",
+      "ok": false,
+      "failures": [
+        "no recipe card"
+      ],
+      "seconds": 60.0,
+      "mode": "",
+      "title": "",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "calls": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "beam:cloud",
+      "case": "no-dairy-one-pan",
+      "ok": false,
+      "failures": [
+        "no recipe card"
+      ],
+      "seconds": 60.0,
+      "mode": "",
+      "title": "",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "calls": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "beam:cloud",
+      "case": "substitution",
+      "ok": false,
+      "failures": [
+        "reply does not mention any of ('yogurt', 'yoghurt')"
+      ],
+      "seconds": 60.0,
+      "mode": "",
+      "title": "",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "calls": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "beam:cloud",
+      "case": "thin-search",
+      "ok": false,
+      "failures": [
+        "no recipe card"
+      ],
+      "seconds": 60.0,
+      "mode": "",
+      "title": "",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "calls": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "beam:cloud",
+      "case": "leftovers",
+      "ok": false,
+      "failures": [
+        "no recipe card"
+      ],
+      "seconds": 60.0,
+      "mode": "",
+      "title": "",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "calls": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "minimax-m3.1-flash:cloud",
+      "case": "slow-cooker-asian",
+      "ok": false,
+      "failures": [
+        "no recipe card"
+      ],
+      "seconds": 60.0,
+      "mode": "",
+      "title": "",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "calls": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "minimax-m3.1-flash:cloud",
+      "case": "creami",
+      "ok": false,
+      "failures": [
+        "no recipe card",
+        "reply does not mention any of ('creami',)"
+      ],
+      "seconds": 60.0,
+      "mode": "",
+      "title": "",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "calls": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "minimax-m3.1-flash:cloud",
+      "case": "slushie",
+      "ok": false,
+      "failures": [
+        "no recipe card",
+        "reply does not mention any of ('slushi',)"
+      ],
+      "seconds": 60.0,
+      "mode": "",
+      "title": "",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "calls": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "minimax-m3.1-flash:cloud",
+      "case": "cornbread",
+      "ok": false,
+      "failures": [
+        "no recipe card"
+      ],
+      "seconds": 60.0,
+      "mode": "",
+      "title": "",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "calls": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "minimax-m3.1-flash:cloud",
+      "case": "pancakes",
+      "ok": false,
+      "failures": [
+        "no recipe card"
+      ],
+      "seconds": 60.0,
+      "mode": "",
+      "title": "",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "calls": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "minimax-m3.1-flash:cloud",
+      "case": "baked-orange-chicken",
+      "ok": false,
+      "failures": [
+        "no recipe card"
+      ],
+      "seconds": 60.0,
+      "mode": "",
+      "title": "",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "calls": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "minimax-m3.1-flash:cloud",
+      "case": "no-dairy-one-pan",
+      "ok": false,
+      "failures": [
+        "no recipe card"
+      ],
+      "seconds": 60.0,
+      "mode": "",
+      "title": "",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "calls": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "minimax-m3.1-flash:cloud",
+      "case": "substitution",
+      "ok": false,
+      "failures": [
+        "reply does not mention any of ('yogurt', 'yoghurt')"
+      ],
+      "seconds": 60.0,
+      "mode": "",
+      "title": "",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "calls": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "minimax-m3.1-flash:cloud",
+      "case": "thin-search",
+      "ok": false,
+      "failures": [
+        "no recipe card"
+      ],
+      "seconds": 60.0,
+      "mode": "",
+      "title": "",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "calls": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "minimax-m3.1-flash:cloud",
+      "case": "leftovers",
+      "ok": false,
+      "failures": [
+        "no recipe card"
+      ],
+      "seconds": 60.0,
+      "mode": "",
+      "title": "",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "calls": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "kimi-k3.1-pro:cloud",
+      "case": "slow-cooker-asian",
+      "ok": false,
+      "failures": [
+        "no recipe card"
+      ],
+      "seconds": 60.0,
+      "mode": "",
+      "title": "",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "calls": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "kimi-k3.1-pro:cloud",
+      "case": "creami",
+      "ok": false,
+      "failures": [
+        "no recipe card",
+        "reply does not mention any of ('creami',)"
+      ],
+      "seconds": 60.0,
+      "mode": "",
+      "title": "",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "calls": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "kimi-k3.1-pro:cloud",
+      "case": "slushie",
+      "ok": false,
+      "failures": [
+        "no recipe card",
+        "reply does not mention any of ('slushi',)"
+      ],
+      "seconds": 60.0,
+      "mode": "",
+      "title": "",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "calls": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "kimi-k3.1-pro:cloud",
+      "case": "cornbread",
+      "ok": false,
+      "failures": [
+        "no recipe card"
+      ],
+      "seconds": 60.0,
+      "mode": "",
+      "title": "",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "calls": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "kimi-k3.1-pro:cloud",
+      "case": "pancakes",
+      "ok": false,
+      "failures": [
+        "no recipe card"
+      ],
+      "seconds": 60.0,
+      "mode": "",
+      "title": "",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "calls": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "kimi-k3.1-pro:cloud",
+      "case": "baked-orange-chicken",
+      "ok": false,
+      "failures": [
+        "no recipe card"
+      ],
+      "seconds": 60.0,
+      "mode": "",
+      "title": "",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "calls": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "kimi-k3.1-pro:cloud",
+      "case": "no-dairy-one-pan",
+      "ok": false,
+      "failures": [
+        "no recipe card"
+      ],
+      "seconds": 60.0,
+      "mode": "",
+      "title": "",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "calls": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "kimi-k3.1-pro:cloud",
+      "case": "substitution",
+      "ok": false,
+      "failures": [
+        "reply does not mention any of ('yogurt', 'yoghurt')"
+      ],
+      "seconds": 60.0,
+      "mode": "",
+      "title": "",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "calls": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "kimi-k3.1-pro:cloud",
+      "case": "thin-search",
+      "ok": false,
+      "failures": [
+        "no recipe card"
+      ],
+      "seconds": 60.0,
+      "mode": "",
+      "title": "",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "calls": 0,
+      "cost": 0.0
+    },
+    {
+      "model": "kimi-k3.1-pro:cloud",
+      "case": "leftovers",
+      "ok": false,
+      "failures": [
+        "no recipe card"
+      ],
+      "seconds": 60.0,
+      "mode": "",
+      "title": "",
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "calls": 0,
+      "cost": 0.0
+    }
+  ],
+  "cache": {
+    "hits": 459,
+    "misses": 703
+  }
+}
